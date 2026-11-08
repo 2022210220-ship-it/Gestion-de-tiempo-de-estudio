@@ -1,58 +1,61 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:id="@+id/mainAcceso"
     android:background="@color/gris_muy_claro">
 
     <TextView
         android:id="@+id/tvBienvenido"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:gravity="center"
         android:text="@string/titulo_acceso"
         android:textColor="@color/azul_oscuro"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginStart="28dp"
-        android:layout_marginEnd="28dp"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/tvPreguntaCuenta"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintVertical_chainStyle="packed"/>
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
 
     <TextView
         android:id="@+id/tvPreguntaCuenta"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
         android:text="@string/pregunta_cuenta"
         android:textColor="@color/azul_oscuro"
         android:textSize="16sp"
-        android:gravity="center"
-        android:layout_marginTop="18dp"
-        app:layout_constraintTop_toBottomOf="@id/tvBienvenido"
         app:layout_constraintBottom_toTopOf="@id/btnIniciarSesion"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@id/tvBienvenido" />
 
     <Button
         android:id="@+id/btnIniciarSesion"
         android:layout_width="0dp"
         android:layout_height="55dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="28dp"
+        android:backgroundTint="@color/azul_medio"
         android:text="@string/btn_iniciar_sesion"
         android:textColor="@android:color/white"
         android:textSize="16sp"
-        android:backgroundTint="@color/azul_medio"
-        android:layout_marginTop="30dp"
-        android:layout_marginStart="28dp"
-        android:layout_marginEnd="28dp"
-        app:layout_constraintTop_toBottomOf="@id/tvPreguntaCuenta"
         app:layout_constraintBottom_toTopOf="@id/tvNuevoUsuario"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@id/tvPreguntaCuenta" />
 
     <TextView
         android:id="@+id/tvNuevoUsuario"
