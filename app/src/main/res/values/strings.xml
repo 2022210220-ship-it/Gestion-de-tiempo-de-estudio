@@ -1,3 +1,8 @@
 <resources>
-    <string name="app_name">Gestion de tiempo de estudio</string>
+
+    <string name="app_name">Gestión de tiempo de estudio</string>
+    <string name="titulo_app">Gestión de tiempo de estudio</string>
+    <string name="descripcion_app">Organiza tu tiempo, planifica tus actividades y alcanza tus objetivos académicos.</string>
+    <string name="btn_comenzar">Comenzar</string>
+    <string name="descripcion_icono">Icono de la aplicación</string>
 </resources>
