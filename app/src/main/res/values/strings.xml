@@ -14,13 +14,22 @@
     <string name="btn_crear_cuenta">Crear una cuenta</string>
 
 
-
     <string name="titulo_login">Iniciar sesión</string>
     <string name="descripcion_login">Ingresa tus datos para continuar</string>
     <string name="hint_correo">Correo electrónico</string>
     <string name="hint_contrasena">Contraseña</string>
     <string name="btn_ingresar">Ingresar</string>
     <string name="texto_crear_cuenta_login">¿No tienes una cuenta? Regístrate</string>
+
+
+    <string name="titulo_registro">Crear una cuenta</string>
+    <string name="descripcion_registro">Completa tus datos para registrarte</string>
+    <string name="hint_nombres">Nombres</string>
+    <string name="hint_apellidos">Apellidos</string>
+    <string name="hint_confirmar_contrasena">Confirmar contraseña</string>
+    <string name="btn_registrar">Registrar usuario</string>
+    <string name="texto_volver_login">¿Ya tienes una cuenta? Inicia sesión</string>
+
 
 
 </resources>

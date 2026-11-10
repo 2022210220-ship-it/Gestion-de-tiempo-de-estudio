@@ -1,6 +1,9 @@
 package com.example.gestiondetiempodeestudio;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class LoginActivity extends AppCompatActivity {
+    TextView tvCrearCuenta;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +24,22 @@ public class LoginActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        tvCrearCuenta=findViewById(R.id.tvCrearCuenta);
+
+
+
+
+
+        tvCrearCuenta.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i=new Intent(LoginActivity.this, RegistroActivity.class);
+                startActivity(i);
+            }
+        });
+
+
+
     }
 }
