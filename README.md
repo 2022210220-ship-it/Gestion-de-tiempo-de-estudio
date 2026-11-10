@@ -1,6 +1,6 @@
 ﻿# Gestion-de-tiempo-de-estudio
 ## Evidencias del proyecto
-##Hito 1
+## Hito 1
 ### Pantalla de inicio
 ![Inicio](evidencias/capturas/H1.inicio.png)
 
