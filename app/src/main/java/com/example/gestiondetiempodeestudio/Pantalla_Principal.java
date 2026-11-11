@@ -1,8 +1,11 @@
 package com.example.gestiondetiempodeestudio;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.appcompat.widget.Toolbar;
 
@@ -13,6 +16,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class Pantalla_Principal extends AppCompatActivity {
+    Button btnAsignatura;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,10 +28,19 @@ public class Pantalla_Principal extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+       btnAsignatura=findViewById(R.id.btnAsignatura);
         Toolbar toolbar=findViewById(R.id.menu_inicio);
         toolbar.setTitle("Gestion de Estudio");
         setSupportActionBar(toolbar);
+
+
+        btnAsignatura.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i=new Intent(Pantalla_Principal.this,Asignatura.class);
+                startActivity(i);
+            }
+        });
 
     }
     public boolean onCreateOptionsMenu (Menu menu) {
