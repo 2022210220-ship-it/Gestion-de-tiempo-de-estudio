@@ -16,7 +16,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class Pantalla_Principal extends AppCompatActivity {
-    Button btnAsignatura;
+    Button btnAsignatura,btnObjetivos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +29,10 @@ public class Pantalla_Principal extends AppCompatActivity {
             return insets;
         });
        btnAsignatura=findViewById(R.id.btnAsignatura);
+       btnObjetivos=findViewById(R.id.btnObjetivos);
+
+
+
         Toolbar toolbar=findViewById(R.id.menu_inicio);
         toolbar.setTitle("Gestion de Estudio");
         setSupportActionBar(toolbar);
@@ -41,6 +45,15 @@ public class Pantalla_Principal extends AppCompatActivity {
                 startActivity(i);
             }
         });
+
+        btnObjetivos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i=new Intent(Pantalla_Principal.this, Objective.class);
+                startActivity(i);
+            }
+        });
+
 
     }
     public boolean onCreateOptionsMenu (Menu menu) {
