@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gris_muy_claro"
+    tools:context=".Pantalla_Principal">
+
+    <include
+        android:id="@+id/menu_inicio"
+        layout="@layout/menu_inicio"
+        />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="250dp"
+        android:layout_height="180dp"
+        android:layout_marginTop="124dp"
+        android:contentDescription="Imagen de estudio"
+        android:scaleType="fitCenter"
+        android:src="@drawable/iamgen_inicio"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnAsignatura"
+        android:layout_width="0dp"
+        android:layout_height="90dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/fondo_boton"
+        android:stateListAnimator="@null"
+        android:backgroundTint="@null"
+        android:text="@string/texto_asignatura"
+        android:textColor="@color/azul_oscuro"
+        app:layout_constraintTop_toBottomOf="@id/imageView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnObjetivos"/>
+
+    <Button
+        android:id="@+id/btnObjetivos"
+        android:layout_width="0dp"
+        android:layout_height="90dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/fondo_boton"
+        android:stateListAnimator="@null"
+        android:backgroundTint="@null"
+        android:text="@string/texto_objetivos"
+        android:textColor="@color/azul_oscuro"
+        app:layout_constraintTop_toTopOf="@id/btnAsignatura"
+        app:layout_constraintStart_toEndOf="@id/btnAsignatura"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <Button
+        android:id="@+id/btnPlanificacion"
+        android:layout_width="0dp"
+        android:layout_height="90dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/fondo_boton"
+        android:stateListAnimator="@null"
+        android:backgroundTint="@null"
+        android:text="@string/texto_planificacion"
+        android:textColor="@color/azul_oscuro"
+        app:layout_constraintTop_toBottomOf="@id/btnAsignatura"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnPonodoro"/>
+
+    <Button
+        android:id="@+id/btnPonodoro"
+        android:layout_width="0dp"
+        android:layout_height="90dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/fondo_boton"
+        android:stateListAnimator="@null"
+        android:backgroundTint="@null"
+        android:text="@string/texto_ponodoro"
+        android:textColor="@color/azul_oscuro"
+        app:layout_constraintTop_toTopOf="@id/btnPlanificacion"
+        app:layout_constraintStart_toEndOf="@id/btnPlanificacion"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <Button
+        android:id="@+id/btnIniciar"
+        android:layout_width="0dp"
+        android:layout_height="65dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="20dp"
+        android:backgroundTint="@color/azul_medio"
+        android:stateListAnimator="@null"
+        android:text="@string/texto_iniciar_pomodoro"
+        android:textColor="@android:color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnPlanificacion" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

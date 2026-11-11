@@ -31,5 +31,11 @@
     <string name="texto_volver_login">¿Ya tienes una cuenta? Inicia sesión</string>
 
 
+    <string name="texto_asignatura">Asignaturas y proyectos</string>
+    <string name="texto_objetivos">Objetivos y metas</string>
+    <string name="texto_planificacion">Planificación</string>
+    <string name="texto_ponodoro">Configuración Pomodoro</string>
+    <string name="texto_iniciar_pomodoro">Iniciar Pomodoro</string>
+
 
 </resources>
