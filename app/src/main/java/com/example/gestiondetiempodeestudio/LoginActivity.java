@@ -3,6 +3,8 @@ package com.example.gestiondetiempodeestudio;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -13,6 +15,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class LoginActivity extends AppCompatActivity {
     TextView tvCrearCuenta;
+    Button btnIngresar;
+    EditText etCorreo, etContrasena;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +31,11 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         tvCrearCuenta=findViewById(R.id.tvCrearCuenta);
+        etCorreo=findViewById(R.id.etCorreo);
+        etContrasena=findViewById(R.id.etContrasena);
+        btnIngresar=findViewById(R.id.btnIngresar);
+
+
 
 
 
@@ -39,7 +49,13 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-
+        btnIngresar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i2=new Intent(LoginActivity.this,Pantalla_Principal.class);
+                startActivity(i2);
+            }
+        });
 
     }
 }
