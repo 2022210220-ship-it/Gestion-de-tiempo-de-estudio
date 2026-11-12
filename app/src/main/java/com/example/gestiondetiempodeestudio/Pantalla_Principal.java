@@ -16,7 +16,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class Pantalla_Principal extends AppCompatActivity {
-    Button btnAsignatura,btnObjetivos,btnPlanificacion;
+    Button btnAsignatura,btnObjetivos,btnPlanificacion,btnPonodoro;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +31,7 @@ public class Pantalla_Principal extends AppCompatActivity {
        btnAsignatura=findViewById(R.id.btnAsignatura);
        btnObjetivos=findViewById(R.id.btnObjetivos);
        btnPlanificacion=findViewById(R.id.btnPlanificacion);
+       btnPonodoro=findViewById(R.id.btnPonodoro);
 
 
 
@@ -60,6 +61,14 @@ public class Pantalla_Principal extends AppCompatActivity {
             public void onClick(View v) {
                 Intent i3=new Intent(Pantalla_Principal.this, Planificacion.class);
                 startActivity(i3);
+            }
+        });
+
+        btnPonodoro.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i2=new Intent(Pantalla_Principal.this, Configuracion_Pomodoro.class);
+                startActivity(i2);
             }
         });
 
