@@ -5,6 +5,7 @@
     android:id="@+id/mainAsignarProyecto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/gris_muy_claro"
     tools:context=".Gestion_Asignar_Proyecto">
 
 </androidx.constraintlayout.widget.ConstraintLayout>

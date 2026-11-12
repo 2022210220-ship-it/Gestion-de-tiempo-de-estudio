@@ -4,9 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import androidx.activity.EdgeToEdge;
@@ -78,5 +80,20 @@ public class Pantalla_Principal extends AppCompatActivity {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.menu_inicial, menu);
         return true;
+    }
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+
+        switch (item.getTitle().toString()) {
+            case "Historial":
+
+                Intent i = new Intent(Pantalla_Principal.this,
+                        HistorialActivity.class);
+
+                startActivity(i);
+                finish();
+                return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 }

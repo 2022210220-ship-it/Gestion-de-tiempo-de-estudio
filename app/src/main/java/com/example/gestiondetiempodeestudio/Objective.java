@@ -52,7 +52,7 @@ public class Objective extends AppCompatActivity {
         rvObjetivos = findViewById(R.id.rvObjetivos);
         listaObjetivos = new ArrayList<>();
 
-        // Datos simulados
+
         listaObjetivos.add(new Objetivo(1, 1, "Aprobar el ciclo",
                 "Obtener buenas calificaciones."));
 
