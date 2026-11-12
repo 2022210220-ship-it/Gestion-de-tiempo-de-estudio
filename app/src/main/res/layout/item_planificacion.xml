@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:background="@color/gris_muy_claro">
+
+    <TextView
+        android:id="@+id/txtNombreAsignatura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Programación"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul_oscuro"/>
+
+    <TextView
+        android:id="@+id/txtFecha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fecha: 12/11/2026"
+        android:textSize="14sp"
+        android:textColor="@color/azul_oscuro"/>
+
+    <TextView
+        android:id="@+id/txtHora"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Hora: 10:00 a. m."
+        android:textSize="14sp"
+        android:textColor="@color/azul_oscuro"/>
+
+    <TextView
+        android:id="@+id/txtDuracion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Duración: 2 horas"
+        android:textSize="14sp"
+        android:textColor="@color/azul_oscuro"/>
+
+</LinearLayout>
