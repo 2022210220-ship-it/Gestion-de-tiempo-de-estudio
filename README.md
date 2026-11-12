@@ -1,7 +1,7 @@
 ﻿# Gestion-de-tiempo-de-estudio
 
  
-## 📂 Estructura del proyecto
+##  Estructura del proyecto
 
 ```text
 Gestion_de_tiempo_de_estudio/
@@ -88,20 +88,20 @@ Gestion_de_tiempo_de_estudio/
 ##   Hito 2
 
 ### 1. Pantalla principal
-![Pantalla Principal](evidencias/H2_Pantalla_Principal.png)
+![Pantalla Principal](evidencias/capturas/H2_Pantalla_Principal.png)
 
 ### 2. Módulo de Asignaturas
-![Asignaturas](evidencias/H2_Asignatura.png)
+![Asignaturas](evidencias/capturas/H2_Asignatura.png)
 
 ### 3. Módulo de Objetivos
-![Objetivos](evidencias/H2_Objetivos.png)
+![Objetivos](evidencias/capturas/H2_Objetivos.png)
 
 ### 4. Módulo de Planificación
-![Planificación](evidencias/H2_Planificacion.png)
+![Planificación](evidencias/capturas/H2_Planificacion.png)
 
 ### 5. Configuración Pomodoro
-![Configuración Pomodoro](evidencias/H2_Configuracion_pomodoro.png)
+![Configuración Pomodoro](evidencias/capturas/H2_Configuracion_pomodoro.png)
 
 ### 6. Módulo de Historial
-![Historial](evidencias/H2_historial.png)
+![Historial](evidencias/capturas/H2_historial.png)
 
