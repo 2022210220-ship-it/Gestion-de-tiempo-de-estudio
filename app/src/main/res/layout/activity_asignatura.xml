@@ -59,8 +59,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/asignatura" />
-    "
+        app:srcCompat="@drawable/asignatura"
         tools:layout_editor_absoluteX="19dp"
         tools:layout_editor_absoluteY="316dp" />
 
