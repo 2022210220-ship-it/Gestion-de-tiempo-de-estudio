@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:id="@+id/mainLogin"
@@ -11,75 +12,65 @@
         android:id="@+id/tvTituloLogin"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:gravity="center"
         android:text="@string/titulo_login"
         android:textColor="@color/azul_oscuro"
         android:textSize="27sp"
         android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginTop="90dp"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <TextView
-        android:id="@+id/tvDescripcionLogin"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/descripcion_login"
-        android:textColor="@color/azul_medio"
-        android:textSize="15sp"
-        android:gravity="center"
-        android:layout_marginTop="10dp"
-        app:layout_constraintTop_toBottomOf="@id/tvTituloLogin"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
         android:id="@+id/etCorreo"
         android:layout_width="0dp"
         android:layout_height="55dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="72dp"
+        android:layout_marginEnd="28dp"
+        android:backgroundTint="@color/azul_medio"
         android:hint="@string/hint_correo"
         android:inputType="textEmailAddress"
         android:padding="14dp"
         android:textColor="@color/azul_oscuro"
-        android:backgroundTint="@color/azul_medio"
-        android:layout_marginStart="28dp"
-        android:layout_marginEnd="28dp"
-        android:layout_marginTop="45dp"
-        app:layout_constraintTop_toBottomOf="@id/tvDescripcionLogin"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloLogin" />
 
     <EditText
         android:id="@+id/etContrasena"
-        android:layout_width="0dp"
-        android:layout_height="55dp"
+        android:layout_width="367dp"
+        android:layout_height="54dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="28dp"
+        android:backgroundTint="@color/azul_medio"
         android:hint="@string/hint_contrasena"
         android:inputType="textPassword"
         android:padding="14dp"
         android:textColor="@color/azul_oscuro"
-        android:backgroundTint="@color/azul_medio"
-        android:layout_marginStart="28dp"
-        android:layout_marginEnd="28dp"
-        android:layout_marginTop="20dp"
-        app:layout_constraintTop_toBottomOf="@id/etCorreo"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@id/etCorreo" />
 
     <Button
         android:id="@+id/btnIngresar"
         android:layout_width="0dp"
         android:layout_height="55dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="60dp"
+        android:layout_marginEnd="28dp"
+        android:backgroundTint="@color/azul_medio"
         android:text="@string/btn_ingresar"
         android:textColor="@android:color/white"
         android:textSize="16sp"
-        android:backgroundTint="@color/azul_medio"
-        android:layout_marginStart="28dp"
-        android:layout_marginEnd="28dp"
-        android:layout_marginTop="35dp"
-        app:layout_constraintTop_toBottomOf="@id/etContrasena"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@id/etContrasena" />
 
     <TextView
         android:id="@+id/tvCrearCuenta"
