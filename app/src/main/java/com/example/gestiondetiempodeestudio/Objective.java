@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -23,6 +25,7 @@ import com.example.gestiondetiempodeestudio.model.Objetivo;
 import java.util.ArrayList;
 
 public class Objective extends AppCompatActivity {
+    Button btn_crear_objetivos;
 
     RecyclerView rvObjetivos;
     ArrayList<Objetivo> listaObjetivos;
@@ -44,6 +47,16 @@ public class Objective extends AppCompatActivity {
 
                     return insets;
                 });
+         btn_crear_objetivos=findViewById(R.id.btn_crear_objetivos);
+
+         btn_crear_objetivos.setOnClickListener(new View.OnClickListener() {
+             @Override
+             public void onClick(View v) {
+                 Intent i = new Intent(Objective.this,Crear_objetivos.class);
+                 startActivity(i);
+             }
+         });
+
 
         Toolbar toolbar = findViewById(R.id.menu_objetivos);
         toolbar.setTitle("OBJETIVOS");

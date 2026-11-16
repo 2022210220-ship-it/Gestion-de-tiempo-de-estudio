@@ -14,14 +14,15 @@
 
     <TextView
         android:id="@+id/textTitulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="80dp"
+        android:layout_width="308dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="84dp"
         android:text="Registra una nueva asignatura o proyecto de estudio"
         android:textColor="@color/azul_oscuro"
-        android:textSize="15dp"
+        android:textSize="20dp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.504"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
