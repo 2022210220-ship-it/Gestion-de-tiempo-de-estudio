@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -26,7 +28,7 @@ import com.example.gestiondetiempodeestudio.clase.PlanificacionAdapter;
 import java.util.ArrayList;
 
 public class Planificacion extends AppCompatActivity {
-
+Button btnNueva_planificacion;
     RecyclerView rvPlanificacion;
     ArrayList<SesionPlanificada> listaPlanificacion;
     PlanificacionAdapter adapter;
@@ -41,6 +43,16 @@ public class Planificacion extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        btnNueva_planificacion=findViewById(R.id.btnNueva_planificacion);
+
+        btnNueva_planificacion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i =new Intent(Planificacion.this,Crear_planificacion.class);
+                startActivity(i);
+            }
         });
 
         Toolbar toolbar = findViewById(R.id.menu_planificacion);
