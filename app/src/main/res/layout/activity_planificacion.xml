@@ -61,11 +61,11 @@
         android:textColor="@color/azul_oscuro"
         android:text="Organiza ti sesion de estudio por fecha y asignatura"
         android:textSize="15dp"
-        app:layout_constraintBottom_toBottomOf="@+id/button"
+        app:layout_constraintBottom_toBottomOf="@+id/btnNueva_planificacion"
         app:layout_constraintEnd_toStartOf="@+id/imageView4" />
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/btnNueva_planificacion"
         android:layout_width="366dp"
         android:layout_height="58dp"
         android:layout_marginTop="27dp"
@@ -88,6 +88,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.078"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button" />
+        app:layout_constraintTop_toBottomOf="@+id/btnNueva_planificacion" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
