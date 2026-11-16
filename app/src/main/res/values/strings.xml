@@ -1,4 +1,8 @@
 <resources>
+    <string-array name="tipos_asignatura">
+        <item>Selccione un tipo</item>
+        <item>Asignatura</item>
+    </string-array>
 
     <string name="app_name">Gestión de tiempo de estudio</string>
     <string name="titulo_app">Gestión de tiempo de estudio</string>

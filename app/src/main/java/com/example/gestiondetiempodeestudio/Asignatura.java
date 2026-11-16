@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -23,6 +25,7 @@ import com.example.gestiondetiempodeestudio.model.AsignaturaProyecto;
 import java.util.ArrayList;
 
 public class Asignatura extends AppCompatActivity {
+    Button btn_crear_asignatura;
 
     RecyclerView rvAsignaturas;
     ArrayList<AsignaturaProyecto> listaAsignaturas;
@@ -38,6 +41,18 @@ public class Asignatura extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        btn_crear_asignatura=findViewById(R.id.btn_crear_asignatura);
+
+        btn_crear_asignatura.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(Asignatura.this,Crear_asignatura.class);
+                startActivity(i);
+
+            }
+        });
+
+
         Toolbar toolbar=findViewById(R.id.menu_asignatura);
         toolbar.setTitle("ASIGNATURA");
         setSupportActionBar(toolbar);
