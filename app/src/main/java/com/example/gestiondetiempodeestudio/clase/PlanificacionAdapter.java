@@ -34,7 +34,6 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
         SesionPlanificada planificacion = listaPlanificacion.get(position);
         holder.txtNombreAsignatura.setText(planificacion.getNombreTarea());
         holder.txtFecha.setText(planificacion.getFechaSesion());
-        holder.txtHora.setText(planificacion.getFechaSesion());
         holder.txtDuracion.setText(
                 "Duración: " + planificacion.getDuracionPrevistaMinutos() + " minutos"
         );
@@ -49,12 +48,11 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        TextView txtNombreAsignatura,txtFecha,txtHora,txtDuracion;
+        TextView txtNombreAsignatura,txtFecha,txtDuracion;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             txtNombreAsignatura=itemView.findViewById(R.id.txtNombreAsignatura);
            txtFecha=itemView.findViewById(R.id.txtFecha);
-            txtHora=itemView.findViewById(R.id.txtHora);
             txtDuracion=itemView.findViewById(R.id.txtDuracion);
         }
     }
