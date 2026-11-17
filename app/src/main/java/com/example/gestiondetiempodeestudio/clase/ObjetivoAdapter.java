@@ -1,5 +1,6 @@
 package com.example.gestiondetiempodeestudio.clase;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.gestiondetiempodeestudio.Detalles_objetivos;
 import com.example.gestiondetiempodeestudio.R;
 import com.example.gestiondetiempodeestudio.model.Objetivo;
 
@@ -33,7 +35,17 @@ public class ObjetivoAdapter extends RecyclerView.Adapter<ObjetivoAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ObjetivoAdapter.ViewHolder holder, int position) {
         Objetivo objetivo = listaObejtivos.get(position);
-        holder.txtNombreObjetivos.setText(objetivo.getNombre());
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i =new Intent(v.getContext(), Detalles_objetivos.class);
+                i.putExtra("nombre",objetivo.getNombre());
+                i.putExtra("asignatura",objetivo.getIdAsignaturaProyecto());
+                i.putExtra("descripcion",objetivo.getDescripcion());
+                v.getContext().startActivity(i);
+
+            }
+        });
 
     }
 
