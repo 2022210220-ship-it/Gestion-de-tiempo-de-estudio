@@ -88,6 +88,10 @@
             android:name=".Iniciar_pomodoro"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Detalles_asignatura"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

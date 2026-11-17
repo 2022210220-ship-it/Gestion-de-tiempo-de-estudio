@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="60dp"
+    android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:padding="12dp"
-    android:layout_marginBottom="8dp"
+    android:layout_marginBottom="16dp"
     android:background="@color/gris_muy_claro">
 
     <TextView
         android:id="@+id/txtNombreAsignatura"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="193dp"
+        android:layout_height="41dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
         android:text="Matemáticas"
-        android:textSize="16sp"
-        android:textColor="@color/azul_oscuro" />
+        android:textColor="@color/azul_oscuro"
+        android:textSize="16sp" />
 
+    <Button
+        android:id="@+id/btnEditarAsignatura"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+         android:backgroundTint="@color/azul_oscuro"
+        android:text="Editar" />
+
+    <Button
+        android:id="@+id/btnEliminarAsignatura"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+        android:layout_marginStart="6dp"
+        android:backgroundTint="@color/Rojo"
+        android:text="Eliminar" />
 
 </LinearLayout>
