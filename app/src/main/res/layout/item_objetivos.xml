@@ -10,11 +10,25 @@
 
     <TextView
         android:id="@+id/txtNombreObjetivos"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="182dp"
+        android:layout_height="33dp"
         android:text="Aprobar el ciclo"
-        android:textSize="16sp"
-        android:textColor="@color/azul_oscuro" />
+        android:textColor="@color/azul_oscuro"
+        android:textSize="16sp" />
+    <Button
+        android:id="@+id/btnEditarObjetivos"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+        android:backgroundTint="@color/azul_oscuro"
+        android:text="Editar" />
+
+    <Button
+        android:id="@+id/btnEliminarObjetivos"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+        android:layout_marginStart="6dp"
+        android:backgroundTint="@color/Rojo"
+        android:text="Eliminar" />
 
 
 
