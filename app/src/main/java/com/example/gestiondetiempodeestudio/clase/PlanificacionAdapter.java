@@ -1,5 +1,6 @@
 package com.example.gestiondetiempodeestudio.clase;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.gestiondetiempodeestudio.Detalles_planificacion;
 import com.example.gestiondetiempodeestudio.R;
 import com.example.gestiondetiempodeestudio.model.SesionPlanificada;
 
@@ -37,9 +39,21 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
         holder.txtDuracion.setText(
                 "Duración: " + planificacion.getDuracionPrevistaMinutos() + " minutos"
         );
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(v.getContext(), Detalles_planificacion.class);
 
+                i.putExtra("idSesion", planificacion.getIdSesion());
+                i.putExtra("idAsignaturaProyecto", planificacion.getIdAsignaturaProyecto());
+                i.putExtra("nombreTarea", planificacion.getNombreTarea());
+                i.putExtra("fechaSesion", planificacion.getFechaSesion());
+                i.putExtra("duracionPrevistaMinutos", planificacion.getDuracionPrevistaMinutos());
 
+                v.getContext().startActivity(i);
 
+            }
+        });
     }
 
     @Override
