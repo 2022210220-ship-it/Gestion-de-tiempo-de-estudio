@@ -27,6 +27,7 @@ public class Pantalla_Principal extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_pantalla_principal);
+        int idUsuario = getIntent().getIntExtra("idUsuario", -1);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -50,9 +51,6 @@ public class Pantalla_Principal extends AppCompatActivity {
         btnAsignatura.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                int idUsuario = getIntent().getIntExtra("idUsuario", -1);
-
                 Intent i = new Intent(Pantalla_Principal.this, Asignatura.class);
                 i.putExtra("idUsuario", idUsuario);
 
@@ -64,6 +62,7 @@ public class Pantalla_Principal extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent i2=new Intent(Pantalla_Principal.this, Objective.class);
+                i2.putExtra("idUsuario", idUsuario);
                 startActivity(i2);
             }
         });

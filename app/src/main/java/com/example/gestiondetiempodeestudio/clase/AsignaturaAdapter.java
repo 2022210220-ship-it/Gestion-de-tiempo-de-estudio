@@ -57,6 +57,7 @@ public class AsignaturaAdapter extends RecyclerView.Adapter<AsignaturaAdapter.Vi
 
     @Override
     public int getItemCount() {
+
         return listaAsignaturas.size();
     }
 

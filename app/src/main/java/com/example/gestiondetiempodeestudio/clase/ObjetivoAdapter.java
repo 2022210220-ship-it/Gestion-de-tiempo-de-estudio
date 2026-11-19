@@ -35,12 +35,14 @@ public class ObjetivoAdapter extends RecyclerView.Adapter<ObjetivoAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ObjetivoAdapter.ViewHolder holder, int position) {
         Objetivo objetivo = listaObejtivos.get(position);
+        holder.txtNombreObjetivos.setText(objetivo.getNombre());
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent i =new Intent(v.getContext(), Detalles_objetivos.class);
+                i.putExtra("idObjetivo", objetivo.getIdObjetivo());
+                i.putExtra("idAsignatura", objetivo.getIdAsignatura());
                 i.putExtra("nombre",objetivo.getNombre());
-                i.putExtra("asignatura",objetivo.getIdAsignaturaProyecto());
                 i.putExtra("descripcion",objetivo.getDescripcion());
                 v.getContext().startActivity(i);
 
