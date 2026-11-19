@@ -2,6 +2,7 @@
 
     <style name="Base.Theme.GestionDeTiempoDeEstudio" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/azul_claro</item>
+        <item name="android:textColorPrimary">@color/white</item>
     </style>
 
     <style name="Theme.GestionDeTiempoDeEstudio" parent="Base.Theme.GestionDeTiempoDeEstudio" />

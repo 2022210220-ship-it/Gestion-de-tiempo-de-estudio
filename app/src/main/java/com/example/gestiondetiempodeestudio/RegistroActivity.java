@@ -77,6 +77,7 @@ public class RegistroActivity extends AppCompatActivity {
             return;
         }
         String url = ApiConfig.BASE_URL + "usuario&accion=registro";
+
         JSONObject datos = new JSONObject();
 
         try {

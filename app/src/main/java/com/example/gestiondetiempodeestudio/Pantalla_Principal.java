@@ -50,7 +50,12 @@ public class Pantalla_Principal extends AppCompatActivity {
         btnAsignatura.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i=new Intent(Pantalla_Principal.this,Asignatura.class);
+
+                int idUsuario = getIntent().getIntExtra("idUsuario", -1);
+
+                Intent i = new Intent(Pantalla_Principal.this, Asignatura.class);
+                i.putExtra("idUsuario", idUsuario);
+
                 startActivity(i);
             }
         });
