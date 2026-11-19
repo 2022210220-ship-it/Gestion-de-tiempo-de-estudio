@@ -15,7 +15,7 @@ import com.example.gestiondetiempodeestudio.model.AsignaturaProyecto;
 
 import java.util.ArrayList;
 
-public class AsignaturaAdapter  extends RecyclerView.Adapter<AsignaturaAdapter.ViewHolder> {
+public class AsignaturaAdapter extends RecyclerView.Adapter<AsignaturaAdapter.ViewHolder> {
 
     private ArrayList<AsignaturaProyecto> listaAsignaturas;
 
@@ -25,7 +25,7 @@ public class AsignaturaAdapter  extends RecyclerView.Adapter<AsignaturaAdapter.V
 
     @NonNull
     @Override
-    public AsignaturaAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_asignatura, parent, false);
 
@@ -33,23 +33,24 @@ public class AsignaturaAdapter  extends RecyclerView.Adapter<AsignaturaAdapter.V
     }
 
     @Override
-    public void onBindViewHolder(@NonNull AsignaturaAdapter.ViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+
         AsignaturaProyecto asignatura = listaAsignaturas.get(position);
+        holder.txtNombreAsignatura.setText(asignatura.getNombre());
 
-        holder.itemView.setOnClickListener(v -> {
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(v.getContext(), Detalles_asignatura.class);
+                intent.putExtra("idAsignatura", asignatura.getIdAsignatura());
+                intent.putExtra("idUsuario", asignatura.getIdUsuario());
+                intent.putExtra("nombre", asignatura.getNombre());
+                intent.putExtra("descripcion", asignatura.getDescripcion());
+                intent.putExtra("tipo", asignatura.getTipo());
+                intent.putExtra("fechaCreacion", asignatura.getFechaCreacion());
+                v.getContext().startActivity(intent);
 
-            Intent intent = new Intent(v.getContext(), Detalles_asignatura.class
-            );
-
-            intent.putExtra("idAsignatura", asignatura.getIdAsignaturaProyecto());
-
-            intent.putExtra("nombre", asignatura.getNombre());
-
-            intent.putExtra("descripcion", asignatura.getDescripcion());
-
-            intent.putExtra("tipo", asignatura.getTipo());
-
-            v.getContext().startActivity(intent);
+            }
         });
 
     }
@@ -60,11 +61,13 @@ public class AsignaturaAdapter  extends RecyclerView.Adapter<AsignaturaAdapter.V
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
+
         TextView txtNombreAsignatura;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            txtNombreAsignatura=itemView.findViewById(R.id.txtNombreAsignatura);
+
+            txtNombreAsignatura = itemView.findViewById(R.id.txtNombreAsignatura);
         }
     }
 }
