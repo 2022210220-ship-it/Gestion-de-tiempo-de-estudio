@@ -60,12 +60,13 @@ public class Asignatura extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent i = new Intent(Asignatura.this,Crear_asignatura.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
 
             }
         });
 
-
+//menu
         Toolbar toolbar=findViewById(R.id.menu_asignatura);
         toolbar.setTitle("ASIGNATURA");
         toolbar.setTitleTextColor(Color.WHITE);
@@ -78,13 +79,17 @@ public class Asignatura extends AppCompatActivity {
         rvAsignaturas.setLayoutManager(new LinearLayoutManager(this));
         adapter = new AsignaturaAdapter(listaAsignaturas);
         rvAsignaturas.setAdapter(adapter);
-        listarAsignaturas();
 
 
 
 
 
 
+
+    }
+
+    @Override
+    protected void onResume() {super.onResume();listarAsignaturas();
     }
 
     private void listarAsignaturas() {
@@ -146,7 +151,7 @@ public class Asignatura extends AppCompatActivity {
 
 
 
-
+//menu
     public boolean onCreateOptionsMenu (Menu menu) {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.menu_asignatura, menu);
