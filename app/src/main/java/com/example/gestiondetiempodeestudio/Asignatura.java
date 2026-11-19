@@ -65,7 +65,7 @@ public class Asignatura extends AppCompatActivity {
             }
         });
 
-
+//menu
         Toolbar toolbar=findViewById(R.id.menu_asignatura);
         toolbar.setTitle("ASIGNATURA");
         toolbar.setTitleTextColor(Color.WHITE);
@@ -146,7 +146,7 @@ public class Asignatura extends AppCompatActivity {
 
 
 
-
+//menu
     public boolean onCreateOptionsMenu (Menu menu) {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.menu_asignatura, menu);
