@@ -35,11 +35,7 @@
             android:name=".RegistroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".MainActivity2"
-            android:exported="false"
-            android:theme="@style/Theme.GestionDeTiempoDeEstudio"
-            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".Gestion_Asignar_Proyecto"
             android:exported="false"
