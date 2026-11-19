@@ -18,12 +18,14 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Crear_objetivos extends AppCompatActivity {
     TextView tvVolverObjetivo;
+    int idUsuario;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_crear_objetivos);
+        idUsuario = getIntent().getIntExtra("idUsuario", -1);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -39,8 +41,7 @@ public class Crear_objetivos extends AppCompatActivity {
         tvVolverObjetivo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i =new Intent(Crear_objetivos.this,Objective.class);
-                startActivity(i);
+                finish();
             }
         });
 
@@ -56,9 +57,8 @@ public class Crear_objetivos extends AppCompatActivity {
         switch (item.getTitle().toString()) {
             case "Volver al Inicio":
 
-                Intent i = new Intent(Crear_objetivos.this,
-                        Pantalla_Principal.class);
-
+                Intent i = new Intent(Crear_objetivos.this, Pantalla_Principal.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
                 finish();
                 return true;

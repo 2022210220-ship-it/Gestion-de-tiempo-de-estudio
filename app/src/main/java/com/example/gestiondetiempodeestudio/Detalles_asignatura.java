@@ -15,12 +15,14 @@ import androidx.core.view.WindowInsetsCompat;
 public class Detalles_asignatura extends AppCompatActivity {
     TextView txtDetalleNombre, txtDetalleDescripcion, txtDetalleTipo;
     Button btnVolverDetalle;
+    int idUsuario;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_detalles_asignatura);
+        idUsuario = getIntent().getIntExtra("idUsuario", -1);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -44,8 +46,7 @@ public class Detalles_asignatura extends AppCompatActivity {
         btnVolverDetalle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i =new Intent(Detalles_asignatura.this,Asignatura.class);
-                startActivity(i);
+                finish();
             }
         });
     }

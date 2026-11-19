@@ -2,13 +2,16 @@ package com.example.gestiondetiempodeestudio.model;
 
 public class Objetivo {
     private int idObjetivo;
-    private int idAsignaturaProyecto;
+    private int idAsignatura;
+    private String nombreAsignatura;
     private String nombre;
     private String descripcion;
 
-    public Objetivo(int idObjetivo, int idAsignaturaProyecto, String nombre, String descripcion) {
+
+    public Objetivo(int idObjetivo, int idAsignatura, String nombreAsignatura, String nombre, String descripcion) {
         this.idObjetivo = idObjetivo;
-        this.idAsignaturaProyecto = idAsignaturaProyecto;
+        this.idAsignatura = idAsignatura;
+        this.nombreAsignatura = nombreAsignatura;
         this.nombre = nombre;
         this.descripcion = descripcion;
     }
@@ -21,12 +24,20 @@ public class Objetivo {
         this.idObjetivo = idObjetivo;
     }
 
-    public int getIdAsignaturaProyecto() {
-        return idAsignaturaProyecto;
+    public int getIdAsignatura() {
+        return idAsignatura;
     }
 
-    public void setIdAsignaturaProyecto(int idAsignaturaProyecto) {
-        this.idAsignaturaProyecto = idAsignaturaProyecto;
+    public void setIdAsignatura(int idAsignatura) {
+        this.idAsignatura = idAsignatura;
+    }
+
+    public String getNombreAsignatura() {
+        return nombreAsignatura;
+    }
+
+    public void setNombreAsignatura(String nombreAsignatura) {
+        this.nombreAsignatura = nombreAsignatura;
     }
 
     public String getNombre() {

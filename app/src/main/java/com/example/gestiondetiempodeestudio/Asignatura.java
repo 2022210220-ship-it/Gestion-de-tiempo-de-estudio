@@ -89,7 +89,8 @@ public class Asignatura extends AppCompatActivity {
     }
 
     @Override
-    protected void onResume() {super.onResume();listarAsignaturas();
+    protected void onResume() {
+        super.onResume();listarAsignaturas();
     }
 
     private void listarAsignaturas() {
@@ -161,7 +162,9 @@ public class Asignatura extends AppCompatActivity {
         switch (item.getTitle().toString()) {
             case "Volver al Inicio":
 
+
                 Intent i =new Intent(Asignatura.this,Pantalla_Principal.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
         }
 
