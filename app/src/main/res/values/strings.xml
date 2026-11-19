@@ -12,17 +12,8 @@
     </string-array>
 
     <string name="app_name">Gestión de tiempo de estudio</string>
-    <string name="titulo_app">Gestión de tiempo de estudio</string>
     <string name="descripcion_app">Organiza tu tiempo, planifica tus actividades y alcanza tus objetivos académicos.</string>
-    <string name="btn_comenzar">Comenzar</string>
-    <string name="descripcion_icono">Icono de la aplicación</string>
 
-
-    <string name="titulo_acceso">¡Bienvenido!</string>
-    <string name="pregunta_cuenta">¿Ya tienes una cuenta?</string>
-    <string name="btn_iniciar_sesion">Iniciar sesión</string>
-    <string name="pregunta_nuevo_usuario">¿Eres nuevo en la aplicación?</string>
-    <string name="btn_crear_cuenta">Crear una cuenta</string>
 
 
     <string name="titulo_login">Iniciar sesión</string>
@@ -33,13 +24,9 @@
     <string name="texto_crear_cuenta_login">¿No tienes una cuenta? Regístrate</string>
 
 
-    <string name="titulo_registro">Crear una cuenta</string>
-    <string name="descripcion_registro">Completa tus datos para registrarte</string>
-    <string name="hint_nombres">Nombres</string>
-    <string name="hint_apellidos">Apellidos</string>
-    <string name="hint_confirmar_contrasena">Confirmar contraseña</string>
-    <string name="btn_registrar">Registrar usuario</string>
-    <string name="texto_volver_login">¿Ya tienes una cuenta? Inicia sesión</string>
+
+
+
 
 
     <string name="texto_asignatura">Asignaturas </string>

@@ -1,6 +1,7 @@
 package com.example.gestiondetiempodeestudio;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -13,6 +14,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -40,6 +42,8 @@ public class Pantalla_Principal extends AppCompatActivity {
 
         Toolbar toolbar=findViewById(R.id.menu_inicio);
         toolbar.setTitle("Gestion de Estudio");
+        toolbar.setTitleTextColor(Color.WHITE);
+        toolbar.setOverflowIcon(ContextCompat.getDrawable(this, R.drawable.ic_menu_blanco));
         setSupportActionBar(toolbar);
 
 
