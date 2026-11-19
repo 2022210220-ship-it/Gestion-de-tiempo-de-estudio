@@ -60,6 +60,7 @@ public class Asignatura extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent i = new Intent(Asignatura.this,Crear_asignatura.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
 
             }
@@ -78,13 +79,17 @@ public class Asignatura extends AppCompatActivity {
         rvAsignaturas.setLayoutManager(new LinearLayoutManager(this));
         adapter = new AsignaturaAdapter(listaAsignaturas);
         rvAsignaturas.setAdapter(adapter);
-        listarAsignaturas();
 
 
 
 
 
 
+
+    }
+
+    @Override
+    protected void onResume() {super.onResume();listarAsignaturas();
     }
 
     private void listarAsignaturas() {
