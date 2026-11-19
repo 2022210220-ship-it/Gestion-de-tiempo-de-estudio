@@ -16,19 +16,6 @@
 
 
 
-    <string name="titulo_login">Iniciar sesión</string>
-    <string name="descripcion_login">Ingresa tus datos para continuar</string>
-    <string name="hint_correo">Correo electrónico</string>
-    <string name="hint_contrasena">Contraseña</string>
-    <string name="btn_ingresar">Ingresar</string>
-    <string name="texto_crear_cuenta_login">¿No tienes una cuenta? Regístrate</string>
-
-
-
-
-
-
-
     <string name="texto_asignatura">Asignaturas </string>
     <string name="texto_objetivos">Objetivos </string>
     <string name="texto_planificacion">Planificación</string>
