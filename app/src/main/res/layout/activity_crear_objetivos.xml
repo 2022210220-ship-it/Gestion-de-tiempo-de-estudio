@@ -41,11 +41,10 @@
         app:layout_constraintTop_toBottomOf="@+id/textTitulo" />
 
     <Spinner
-        android:id="@+id/spnTiposAsig"
+        android:id="@+id/spnAsignaturas"
         android:layout_width="364dp"
         android:layout_height="49dp"
         android:layout_marginTop="8dp"
-        android:entries="@array/asignatura"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.489"
         app:layout_constraintStart_toStartOf="parent"
@@ -62,7 +61,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.08"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spnTiposAsig" />
+        app:layout_constraintTop_toBottomOf="@+id/spnAsignaturas" />
 
     <EditText
         android:id="@+id/etNombre_objetivo"
@@ -91,7 +90,7 @@
         app:layout_constraintTop_toBottomOf="@+id/etNombre_objetivo" />
 
     <EditText
-        android:id="@+id/et"
+        android:id="@+id/etDescripcion_objetivo"
         android:layout_width="364dp"
         android:layout_height="49dp"
         android:layout_marginTop="16dp"
@@ -110,12 +109,12 @@
         android:layout_height="49dp"
         android:layout_marginTop="44dp"
         android:backgroundTint="@color/azul_medio"
-        android:text="Guardar Asignatura"
+        android:text="Guardar Objetivo"
         android:textColor="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.404"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/et" />
+        app:layout_constraintTop_toBottomOf="@+id/etDescripcion_objetivo" />
 
     <TextView
         android:id="@+id/tvVolverObjetivo"

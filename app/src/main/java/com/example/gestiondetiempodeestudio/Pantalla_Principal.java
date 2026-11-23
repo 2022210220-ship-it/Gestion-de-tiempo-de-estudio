@@ -44,7 +44,6 @@ public class Pantalla_Principal extends AppCompatActivity {
         Toolbar toolbar=findViewById(R.id.menu_inicio);
         toolbar.setTitle("Gestion de Estudio");
         toolbar.setTitleTextColor(Color.WHITE);
-        toolbar.setOverflowIcon(ContextCompat.getDrawable(this, R.drawable.ic_menu_blanco));
         setSupportActionBar(toolbar);
 
 
