@@ -9,7 +9,7 @@ public class AsignaturaService {
     {
 
         if (idUsuario <= 0) {
-            return "U suario no es válido";
+            return "Usuario no es válido";
         }
 
         if (nombre == null || nombre.trim().isEmpty()) {

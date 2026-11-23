@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -19,8 +20,17 @@ public class AsignaturaAdapter extends RecyclerView.Adapter<AsignaturaAdapter.Vi
 
     private ArrayList<AsignaturaProyecto> listaAsignaturas;
 
-    public AsignaturaAdapter(ArrayList<AsignaturaProyecto> listaAsignaturas) {
+    public interface AsigEliminarClickListener {
+        void AsigEliminarClick(AsignaturaProyecto asignatura);
+    }
+
+    private AsigEliminarClickListener listenerEliminar;
+
+    public AsignaturaAdapter(ArrayList<AsignaturaProyecto> listaAsignaturas,
+                             AsigEliminarClickListener listenerEliminar) {
+
         this.listaAsignaturas = listaAsignaturas;
+        this.listenerEliminar = listenerEliminar;
     }
 
     @NonNull
@@ -37,6 +47,15 @@ public class AsignaturaAdapter extends RecyclerView.Adapter<AsignaturaAdapter.Vi
 
         AsignaturaProyecto asignatura = listaAsignaturas.get(position);
         holder.txtNombreAsignatura.setText(asignatura.getNombre());
+        holder.btnEliminarAsignatura.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listenerEliminar != null) {
+                    listenerEliminar.AsigEliminarClick(asignatura);
+                }
+
+            }
+        });
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -65,10 +84,16 @@ public class AsignaturaAdapter extends RecyclerView.Adapter<AsignaturaAdapter.Vi
 
         TextView txtNombreAsignatura;
 
+        Button btnEliminarAsignatura,btnEditarAsignatura;
+
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
 
             txtNombreAsignatura = itemView.findViewById(R.id.txtNombreAsignatura);
+            btnEditarAsignatura=itemView.findViewById(R.id.btnEditarAsignatura);
+            btnEliminarAsignatura=itemView.findViewById(R.id.btnEliminarAsignatura);
+
+
         }
     }
 }
