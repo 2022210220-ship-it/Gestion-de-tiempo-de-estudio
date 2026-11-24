@@ -35,7 +35,6 @@
             android:name=".RegistroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".Gestion_Asignar_Proyecto"
             android:exported="false"
@@ -94,6 +93,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Detalles_planificacion"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Editar_asignatura"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

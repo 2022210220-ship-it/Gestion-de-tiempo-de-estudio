@@ -24,13 +24,18 @@ public class AsignaturaAdapter extends RecyclerView.Adapter<AsignaturaAdapter.Vi
         void AsigEliminarClick(AsignaturaProyecto asignatura);
     }
 
+    public interface AsigEditarClickListener {
+        void AsigEditarClick(AsignaturaProyecto asignatura);
+    }
+
     private AsigEliminarClickListener listenerEliminar;
 
-    public AsignaturaAdapter(ArrayList<AsignaturaProyecto> listaAsignaturas,
-                             AsigEliminarClickListener listenerEliminar) {
+    private AsigEditarClickListener listenerEditar;
 
+    public AsignaturaAdapter(ArrayList<AsignaturaProyecto> listaAsignaturas, AsigEliminarClickListener listenerEliminar, AsigEditarClickListener listenerEditar) {
         this.listaAsignaturas = listaAsignaturas;
         this.listenerEliminar = listenerEliminar;
+        this.listenerEditar = listenerEditar;
     }
 
     @NonNull
@@ -54,6 +59,15 @@ public class AsignaturaAdapter extends RecyclerView.Adapter<AsignaturaAdapter.Vi
                     listenerEliminar.AsigEliminarClick(asignatura);
                 }
 
+            }
+        });
+
+        holder.btnEditarAsignatura.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listenerEditar != null) {
+                    listenerEditar.AsigEditarClick(asignatura);
+                }
             }
         });
 

@@ -43,6 +43,7 @@ public class Crear_asignatura extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_crear_asignatura);
+        idUsuario = getIntent().getIntExtra("idUsuario", -1);
         asignaturaService = new AsignaturaService();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -166,6 +167,7 @@ public class Crear_asignatura extends AppCompatActivity {
             case "Volver al Inicio":
 
                 Intent i =new Intent(Crear_asignatura.this,Pantalla_Principal.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
         }
 
