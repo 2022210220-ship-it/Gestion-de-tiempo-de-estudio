@@ -79,9 +79,14 @@ public class Asignatura extends AppCompatActivity {
         rvAsignaturas = findViewById(R.id.rvAsignaturas);
         listaAsignaturas = new ArrayList<>();
         rvAsignaturas.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new AsignaturaAdapter(listaAsignaturas, asignatura -> {
-            eliminarAsignatura(asignatura);
-        });
+        adapter = new AsignaturaAdapter(
+                listaAsignaturas,
+                asignatura -> {
+                    eliminarAsignatura(asignatura);
+                },
+                asignatura -> {
+                    editarAsignatura(asignatura);
+                });
         rvAsignaturas.setAdapter(adapter);
 
 
@@ -191,65 +196,54 @@ public class Asignatura extends AppCompatActivity {
                     }
                 },
                 error -> {
+
                     String mensaje = "Error al eliminar";
 
                     if (error.networkResponse != null
                             && error.networkResponse.data != null) {
-                        mensaje = new String(
-                                error.networkResponse.data,
-                                java.nio.charset.StandardCharsets.UTF_8
-                        );
+
+                        try {
+                            String respuesta = new String(
+                                    error.networkResponse.data,
+                                    java.nio.charset.StandardCharsets.UTF_8
+                            );
+
+                            JSONObject resultado = new JSONObject(respuesta);
+
+                            mensaje = resultado.optString(
+                                    "message",
+                                    "No se pudo eliminar el registro"
+                            );
+
+                        } catch (JSONException e) {
+                            Log.e("ERROR_JSON_ELIMINAR", e.toString());
+                        }
                     }
 
                     Log.e("ERROR_ELIMINAR", mensaje);
 
-                    Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
+                    Toast.makeText(
+                            this,
+                            mensaje,
+                            Toast.LENGTH_LONG
+                    ).show();
                 }
         );
 
         VolleySingleton.getInstance(this).agregar(request);
     }
 
+//editaa
+    private void editarAsignatura(AsignaturaProyecto asignatura) {
 
-    private void probarRecepcion() {
+        Intent intent = new Intent(Asignatura.this, Editar_asignatura.class);
+        intent.putExtra("idAsignatura", asignatura.getIdAsignatura());
+        intent.putExtra("idUsuario", asignatura.getIdUsuario());
+        intent.putExtra("nombre", asignatura.getNombre());
+        intent.putExtra("descripcion", asignatura.getDescripcion());
+        intent.putExtra("tipo", asignatura.getTipo());
+        startActivity(intent);
 
-        String url = ApiConfig.BASE_URL
-                + "asignatura_proyecto&accion=probar";
-
-        JSONObject datos = new JSONObject();
-
-        try {
-            datos.put("id_asignatura_proyecto", 4);
-            datos.put("id_usuario", 2);
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-
-        com.android.volley.toolbox.StringRequest request =
-                new com.android.volley.toolbox.StringRequest(
-                        Request.Method.POST,
-                        url,
-                        response -> {
-                            Log.d("PRUEBA_POST", response);
-                        },
-                        error -> {
-                            Log.e("PRUEBA_POST_ERROR", error.toString());
-                        }
-                ) {
-                    @Override
-                    public byte[] getBody() {
-                        return datos.toString().getBytes(
-                                java.nio.charset.StandardCharsets.UTF_8
-                        );
-                    }
-
-                    @Override
-                    public String getBodyContentType() {
-                        return "application/json; charset=utf-8";
-                    }
-                };
-
-        VolleySingleton.getInstance(this).agregar(request);
     }
 
 
