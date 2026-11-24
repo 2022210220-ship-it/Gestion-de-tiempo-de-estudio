@@ -63,6 +63,14 @@ public class RegistroActivity extends AppCompatActivity {
             }
         });
 
+        tvVolverLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent=new Intent(RegistroActivity.this, LoginActivity.class);
+                startActivity(intent);
+            }
+        });
+
     }
 
     private void registrarUsuario() {

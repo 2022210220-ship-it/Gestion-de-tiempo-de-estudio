@@ -1,6 +1,7 @@
 package com.example.gestiondetiempodeestudio;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -25,23 +26,17 @@ public class HistorialActivity extends AppCompatActivity {
     RecyclerView rvHistorial;
     ArrayList<Historial> listaHistorial;
     HistorialAdapter adapter;
+    int idUsuario;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_historial);
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-                findViewById(R.id.main), (v, insets) -> {
-
-                    Insets systemBars = insets.getInsets(
-                            WindowInsetsCompat.Type.systemBars());
-
-                    v.setPadding(systemBars.left, systemBars.top,
-                            systemBars.right, systemBars.bottom);
-
-                    return insets;
+        idUsuario = getIntent().getIntExtra("idUsuario", -1);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+                    Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);return insets;
                 });
 
         Toolbar toolbar = findViewById(R.id.menu_historial);
@@ -73,6 +68,7 @@ public class HistorialActivity extends AppCompatActivity {
         rvHistorial.setAdapter(adapter);
     }
 
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -86,12 +82,10 @@ public class HistorialActivity extends AppCompatActivity {
         switch (item.getTitle().toString()) {
 
             case "Volver al Inicio":
+                Log.d("ID_HISTORIAL", "Usuario enviado: " + idUsuario);
 
-                Intent i = new Intent(
-                        HistorialActivity.this,
-                        Pantalla_Principal.class
-                );
-
+                Intent i = new Intent(HistorialActivity.this, Pantalla_Principal.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
                 finish();
                 return true;

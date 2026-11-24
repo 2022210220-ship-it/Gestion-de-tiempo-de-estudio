@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.example.gestiondetiempodeestudio.clase.ObjetivoAdapter;
 import com.example.gestiondetiempodeestudio.model.Objetivo;
 import com.example.gestiondetiempodeestudio.network.ApiConfig;
@@ -77,7 +78,13 @@ public class Objective extends AppCompatActivity {
         rvObjetivos = findViewById(R.id.rvObjetivos);
         listaObjetivos = new ArrayList<>();
         rvObjetivos.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new ObjetivoAdapter(listaObjetivos);
+        adapter = new ObjetivoAdapter(
+               listaObjetivos,
+                objetivo ->eliminarObjetivos(objetivo) ,
+                objetivo -> editarObjetivos(objetivo)
+        );
+        rvObjetivos.setAdapter(adapter);
+
         rvObjetivos.setAdapter(adapter);
 
 
@@ -155,9 +162,55 @@ public class Objective extends AppCompatActivity {
         VolleySingleton.getInstance(this).agregar(request);
     }
 
+//eliminar
+
+
+    private void eliminarObjetivos(Objetivo objetivo) {
+
+        String url = ApiConfig.BASE_URL
+                + "objetivo&accion=eliminar"
+                + "&id_objetivo=" + objetivo.getIdObjetivo()
+                + "&id_usuario=" + idUsuario;
+
+        StringRequest request = new StringRequest(
+                Request.Method.DELETE,
+                url,
+
+                response -> {
+                    try {
+                        JSONObject json = new JSONObject(response);
+
+                        String mensaje = json.optString("message");
+
+                        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
+
+                        if (json.optBoolean("success")) {
+                            listaObjetivos.remove(objetivo);
+                            adapter.notifyDataSetChanged();
+                        }
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Toast.makeText(this, "Error al procesar la respuesta", Toast.LENGTH_SHORT).show();
+                    }
+                },
+
+                error -> {
+                    Toast.makeText(this, "Error al eliminar el objetivo", Toast.LENGTH_SHORT).show();
+
+                    error.printStackTrace();
+                }
+        );
+
+        VolleySingleton.getInstance(this).agregar(request);
+    }
 
 
 
+//edit
+private void editarObjetivos(Objetivo objetivo) {
+
+}
 
 
     //menu

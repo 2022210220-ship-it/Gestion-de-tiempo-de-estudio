@@ -3,6 +3,7 @@ package com.example.gestiondetiempodeestudio;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -21,13 +22,14 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Pantalla_Principal extends AppCompatActivity {
     Button btnAsignatura,btnObjetivos,btnPlanificacion,btnPonodoro,btnIniciar;
+    int idUsuario;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_pantalla_principal);
-        int idUsuario = getIntent().getIntExtra("idUsuario", -1);
+        idUsuario = getIntent().getIntExtra("idUsuario", -1);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -100,14 +102,23 @@ public class Pantalla_Principal extends AppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
 
         switch (item.getTitle().toString()) {
+
             case "Historial":
+                Log.d("ID_HISTORIAL", "Usuario enviado: " + idUsuario);
 
-                Intent i = new Intent(Pantalla_Principal.this,
-                        HistorialActivity.class);
-
+                Intent i = new Intent(Pantalla_Principal.this, HistorialActivity.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
+                return true;
+
+            case "Cerrar Sesion" :
+                Intent cerrar = new Intent(Pantalla_Principal.this, LoginActivity.class);
+                cerrar.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(cerrar);
                 finish();
                 return true;
+
+
         }
 
         return super.onOptionsItemSelected(item);

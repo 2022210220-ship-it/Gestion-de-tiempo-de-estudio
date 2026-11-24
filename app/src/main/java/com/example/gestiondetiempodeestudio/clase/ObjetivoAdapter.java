@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -19,8 +20,23 @@ public class ObjetivoAdapter extends RecyclerView.Adapter<ObjetivoAdapter.ViewHo
 
     private ArrayList<Objetivo> listaObejtivos;
 
-    public ObjetivoAdapter(ArrayList<Objetivo> listaObejtivos) {
+    public interface ObjetEliminarClickListener {
+        void ObjetEliminarClick(Objetivo objetivo);
+    }
+
+    public interface ObjetEditarClickListener {
+        void ObjetEditarClick(Objetivo objetivo);
+    }
+
+
+    private ObjetEliminarClickListener listenerEliminarObjet;
+    private ObjetEditarClickListener listenerEditarObjet;
+
+
+    public ObjetivoAdapter(ArrayList<Objetivo> listaObejtivos, ObjetEliminarClickListener listenerEliminarObjet, ObjetEditarClickListener listenerEditarObjet) {
         this.listaObejtivos = listaObejtivos;
+        this.listenerEliminarObjet = listenerEliminarObjet;
+        this.listenerEditarObjet = listenerEditarObjet;
     }
 
     @NonNull
@@ -36,6 +52,28 @@ public class ObjetivoAdapter extends RecyclerView.Adapter<ObjetivoAdapter.ViewHo
     public void onBindViewHolder(@NonNull ObjetivoAdapter.ViewHolder holder, int position) {
         Objetivo objetivo = listaObejtivos.get(position);
         holder.txtNombreObjetivos.setText(objetivo.getNombre());
+        holder.btnEliminarObjetivos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listenerEliminarObjet!= null){
+                    listenerEliminarObjet.ObjetEliminarClick(objetivo);
+                }
+
+
+            }
+        });
+
+        holder.btnEditarObjetivos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listenerEditarObjet != null) {
+                    listenerEditarObjet.ObjetEditarClick(objetivo);
+                }
+            }
+        });
+
+
+
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -58,10 +96,13 @@ public class ObjetivoAdapter extends RecyclerView.Adapter<ObjetivoAdapter.ViewHo
 
     public class ViewHolder extends RecyclerView.ViewHolder {
         TextView txtNombreObjetivos;
+        Button btnEliminarObjetivos,btnEditarObjetivos;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
 
             txtNombreObjetivos=itemView.findViewById(R.id.txtNombreObjetivos);
+            btnEditarObjetivos=itemView.findViewById(R.id.btnEditarObjetivos);
+            btnEliminarObjetivos=itemView.findViewById(R.id.btnEliminarObjetivos);
 
         }
     }
