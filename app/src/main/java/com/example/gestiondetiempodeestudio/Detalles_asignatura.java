@@ -46,6 +46,7 @@ public class Detalles_asignatura extends AppCompatActivity {
         btnVolverDetalle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
                 finish();
             }
         });
