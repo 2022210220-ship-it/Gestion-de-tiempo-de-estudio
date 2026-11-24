@@ -3,6 +3,7 @@ package com.example.gestiondetiempodeestudio;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -209,7 +210,15 @@ public class Objective extends AppCompatActivity {
 
 //edit
 private void editarObjetivos(Objetivo objetivo) {
-
+    Log.e("EDITAR_OBJETIVO", "ID recibido: " + objetivo.getIdObjetivo());
+    Intent intent = new Intent(Objective.this, Editar_objetivos.class);
+    intent.putExtra("idUsuario", idUsuario);
+    intent.putExtra("idObjetivo", objetivo.getIdObjetivo());
+    intent.putExtra("idAsignatura", objetivo.getIdAsignatura());
+    intent.putExtra("nombre", objetivo.getNombre());
+    intent.putExtra("descripcion", objetivo.getDescripcion());
+    intent.putExtra("nombreAsignatura", objetivo.getNombreAsignatura());
+    startActivity(intent);
 }
 
 
