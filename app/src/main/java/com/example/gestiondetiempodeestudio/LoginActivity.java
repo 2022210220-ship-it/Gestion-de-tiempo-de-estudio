@@ -105,11 +105,7 @@ public class LoginActivity extends AppCompatActivity {
 
                 response -> {
                     boolean success = response.optBoolean("success");
-                    Toast.makeText(
-                            LoginActivity.this,
-                            response.toString(),
-                            Toast.LENGTH_LONG
-                    ).show();
+                    Toast.makeText(LoginActivity.this, response.toString(), Toast.LENGTH_LONG).show();
                     String mensaje = response.optString("message");
 
                     Toast.makeText(
@@ -129,20 +125,14 @@ public class LoginActivity extends AppCompatActivity {
 
                         } else {
                             Toast.makeText(
-                                    LoginActivity.this,
-                                    "No se encontraron los datos del usuario",
-                                    Toast.LENGTH_SHORT
-                            ).show();
+                                    LoginActivity.this, "No se encontraron los datos del usuario", Toast.LENGTH_SHORT).show();
                         }
                     }
                 },
 
                 errorVolley -> {
                     Toast.makeText(
-                            LoginActivity.this,
-                            "Error  conectar con  servidor: " + errorVolley.toString(),
-                            Toast.LENGTH_LONG
-                    ).show();
+                            LoginActivity.this, "Error  conectar con  servidor: " + errorVolley.toString(), Toast.LENGTH_LONG).show();
                 }
         );
 
