@@ -2,17 +2,15 @@ package com.example.gestiondetiempodeestudio.model;
 
 public class SesionPlanificada {
     private int idSesion;
-    private int idAsignaturaProyecto;
+    private int idAsignatura;
     private String nombreTarea;
-    private String fechaSesion;
-    private int duracionPrevistaMinutos;
+    private String fechaProgramada;
 
-    public SesionPlanificada(int idSesion, int idAsignaturaProyecto, String nombreTarea, String fechaSesion, int duracionPrevistaMinutos) {
+    public SesionPlanificada(int idSesion, int idAsignatura, String nombreTarea, String fechaProgramada) {
         this.idSesion = idSesion;
-        this.idAsignaturaProyecto = idAsignaturaProyecto;
+        this.idAsignatura = idAsignatura;
         this.nombreTarea = nombreTarea;
-        this.fechaSesion = fechaSesion;
-        this.duracionPrevistaMinutos = duracionPrevistaMinutos;
+        this.fechaProgramada = fechaProgramada;
     }
 
     public int getIdSesion() {
@@ -23,12 +21,12 @@ public class SesionPlanificada {
         this.idSesion = idSesion;
     }
 
-    public int getIdAsignaturaProyecto() {
-        return idAsignaturaProyecto;
+    public int getIdAsignatura() {
+        return idAsignatura;
     }
 
-    public void setIdAsignaturaProyecto(int idAsignaturaProyecto) {
-        this.idAsignaturaProyecto = idAsignaturaProyecto;
+    public void setIdAsignatura(int idAsignatura) {
+        this.idAsignatura = idAsignatura;
     }
 
     public String getNombreTarea() {
@@ -39,19 +37,11 @@ public class SesionPlanificada {
         this.nombreTarea = nombreTarea;
     }
 
-    public String getFechaSesion() {
-        return fechaSesion;
+    public String getFechaProgramada() {
+        return fechaProgramada;
     }
 
-    public void setFechaSesion(String fechaSesion) {
-        this.fechaSesion = fechaSesion;
-    }
-
-    public int getDuracionPrevistaMinutos() {
-        return duracionPrevistaMinutos;
-    }
-
-    public void setDuracionPrevistaMinutos(int duracionPrevistaMinutos) {
-        this.duracionPrevistaMinutos = duracionPrevistaMinutos;
+    public void setFechaProgramada(String fechaProgramada) {
+        this.fechaProgramada = fechaProgramada;
     }
 }

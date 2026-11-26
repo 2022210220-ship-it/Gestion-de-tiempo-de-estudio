@@ -35,25 +35,7 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
     public void onBindViewHolder(@NonNull PlanificacionAdapter.ViewHolder holder, int position) {
         SesionPlanificada planificacion = listaPlanificacion.get(position);
         holder.txtNombreAsignatura.setText(planificacion.getNombreTarea());
-        holder.txtFecha.setText(planificacion.getFechaSesion());
-        holder.txtDuracion.setText(
-                "Duración: " + planificacion.getDuracionPrevistaMinutos() + " minutos"
-        );
-        holder.itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i = new Intent(v.getContext(), Detalles_planificacion.class);
 
-                i.putExtra("idSesion", planificacion.getIdSesion());
-                i.putExtra("idAsignaturaProyecto", planificacion.getIdAsignaturaProyecto());
-                i.putExtra("nombreTarea", planificacion.getNombreTarea());
-                i.putExtra("fechaSesion", planificacion.getFechaSesion());
-                i.putExtra("duracionPrevistaMinutos", planificacion.getDuracionPrevistaMinutos());
-
-                v.getContext().startActivity(i);
-
-            }
-        });
     }
 
     @Override
