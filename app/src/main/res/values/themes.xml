@@ -11,4 +11,24 @@
     <style name="Theme.GestionDeTiempoDeEstudio"
         parent="Base.Theme.GestionDeTiempoDeEstudio" />
 
+
+    <style name="DatePickerDialogTheme"
+        parent="@android:style/Theme.Material.Light.Dialog.Alert">
+
+        <item name="android:colorAccent">@color/azul_oscuro</item>
+        <item name="android:textColorPrimary">@color/azul_oscuro</item>
+        <item name="android:textColorSecondary">@color/azul_oscuro</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/DatePickerButtonStyle</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/DatePickerButtonStyle</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+
+
+    </style>
+    <style name="DatePickerButtonStyle"
+        parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/azul_oscuro</item>
+    </style>
+
+
+
 </resources>

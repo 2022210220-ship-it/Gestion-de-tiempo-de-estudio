@@ -7,6 +7,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -32,6 +33,8 @@ Button btnNueva_planificacion;
     RecyclerView rvPlanificacion;
     ArrayList<SesionPlanificada> listaPlanificacion;
     PlanificacionAdapter adapter;
+    int idUsuario;
+
 
 
     @Override
@@ -39,6 +42,12 @@ Button btnNueva_planificacion;
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_planificacion);
+        idUsuario = getIntent().getIntExtra("idUsuario", -1);
+        Toast.makeText(
+                this,
+                "ID en Planificacion: " + idUsuario,
+                Toast.LENGTH_LONG
+        ).show();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -51,6 +60,7 @@ Button btnNueva_planificacion;
             @Override
             public void onClick(View v) {
                 Intent i =new Intent(Planificacion.this,Crear_planificacion.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
             }
         });
@@ -66,12 +76,12 @@ Button btnNueva_planificacion;
 
         adapter = new PlanificacionAdapter(listaPlanificacion);
         rvPlanificacion.setAdapter(adapter);
-        listaPlanificacion.add(new SesionPlanificada(1, 1, "Estudiar programación", "2026-11-12", 120));
+        listaPlanificacion.add(new SesionPlanificada(1, 1, "Estudiar programación", "2026-11-12"));
 
-        listaPlanificacion.add(new SesionPlanificada(2, 2, "Repasar base de datos", "2026-11-13", 60));
-        listaPlanificacion.add(new SesionPlanificada(3, 3, "Avanzar proyecto de tesis", "2026-11-14", 180));
+        listaPlanificacion.add(new SesionPlanificada(2, 2, "Repasar base de datos", "2026-11-13"));
+        listaPlanificacion.add(new SesionPlanificada(3, 3, "Avanzar proyecto de tesis", "2026-11-14" ));
 
-        listaPlanificacion.add(new SesionPlanificada(4, 1, "Resolver ejercicios de Java", "2026-11-15", 90));
+        listaPlanificacion.add(new SesionPlanificada(4, 1, "Resolver ejercicios de Java", "2026-11-15"));
 
         adapter.notifyDataSetChanged();
 
@@ -88,6 +98,7 @@ Button btnNueva_planificacion;
             case "Volver al Inicio":
 
                 Intent i =new Intent(Planificacion.this,Pantalla_Principal.class);
+                i.putExtra("idUsuario", idUsuario);
                 startActivity(i);
         }
 

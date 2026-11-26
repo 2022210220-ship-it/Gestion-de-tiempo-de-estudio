@@ -72,6 +72,7 @@ public class Pantalla_Principal extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent i3=new Intent(Pantalla_Principal.this, Planificacion.class);
+                i3.putExtra("idUsuario", idUsuario);
                 startActivity(i3);
             }
         });
@@ -80,6 +81,7 @@ public class Pantalla_Principal extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent i4=new Intent(Pantalla_Principal.this, Configuracion_Pomodoro.class);
+                i4.putExtra("idUsuario", idUsuario);
                 startActivity(i4);
             }
         });
@@ -88,6 +90,7 @@ public class Pantalla_Principal extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent i5=new Intent(Pantalla_Principal.this, Iniciar_pomodoro.class);
+                i5.putExtra("idUsuario", idUsuario);
                 startActivity(i5);
             }
         });
