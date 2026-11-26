@@ -2,6 +2,7 @@ package com.example.gestiondetiempodeestudio;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -19,12 +20,21 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.example.gestiondetiempodeestudio.clase.AsignaturaAdapter;
 import com.example.gestiondetiempodeestudio.clase.PlanificacionAdapter;
 import com.example.gestiondetiempodeestudio.model.AsignaturaProyecto;
 import com.example.gestiondetiempodeestudio.model.SesionPlanificada;
 import com.example.gestiondetiempodeestudio.model.SesionPlanificada;
 import com.example.gestiondetiempodeestudio.clase.PlanificacionAdapter;
+import com.example.gestiondetiempodeestudio.network.ApiConfig;
+import com.example.gestiondetiempodeestudio.network.VolleySingleton;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -43,10 +53,7 @@ Button btnNueva_planificacion;
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_planificacion);
         idUsuario = getIntent().getIntExtra("idUsuario", -1);
-        Toast.makeText(
-                this,
-                "ID en Planificacion: " + idUsuario,
-                Toast.LENGTH_LONG
+        Toast.makeText(this, "ID en Planificacion: " + idUsuario, Toast.LENGTH_LONG
         ).show();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -70,23 +77,134 @@ Button btnNueva_planificacion;
         setSupportActionBar(toolbar);
 
         rvPlanificacion = findViewById(R.id.rvPlanificacion);
+
         listaPlanificacion = new ArrayList<>();
 
-      rvPlanificacion.setLayoutManager(new LinearLayoutManager(this));
+        rvPlanificacion.setLayoutManager(new LinearLayoutManager(this));
 
-        adapter = new PlanificacionAdapter(listaPlanificacion);
+        adapter = new PlanificacionAdapter(listaPlanificacion, new PlanificacionAdapter.OnEliminarClickListener() {
+            @Override
+            public void onEliminarClick(SesionPlanificada sesion) {
+                eliminarSesion(sesion);
+            }
+        });
+
         rvPlanificacion.setAdapter(adapter);
-        listaPlanificacion.add(new SesionPlanificada(1, 1, "Estudiar programación", "2026-11-12"));
 
-        listaPlanificacion.add(new SesionPlanificada(2, 2, "Repasar base de datos", "2026-11-13"));
-        listaPlanificacion.add(new SesionPlanificada(3, 3, "Avanzar proyecto de tesis", "2026-11-14" ));
 
-        listaPlanificacion.add(new SesionPlanificada(4, 1, "Resolver ejercicios de Java", "2026-11-15"));
-
-        adapter.notifyDataSetChanged();
+        listarSesiones();
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        listarSesiones();
+    }
+
+    private void listarSesiones() {
+
+        String url = ApiConfig.BASE_URL
+                + "sesion_planificada&accion=listar&id_usuario=" + idUsuario;
+
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null,
+
+                response -> {
+
+                    boolean success = response.optBoolean("success");
+
+                    if (success) {
+
+                        JSONArray datos = response.optJSONArray("data");
+
+                        listaPlanificacion.clear();
+
+                        if (datos != null) {
+
+                            try {
+
+                                for (int i = 0; i < datos.length(); i++) {
+
+                                    JSONObject objeto = datos.getJSONObject(i);
+
+                                    SesionPlanificada sesion = new SesionPlanificada(
+                                            objeto.getInt("idSesion"),
+                                            objeto.getInt("idAsignatura"),
+                                            objeto.getString("nombreTarea"),
+                                            objeto.getString("fechaProgramada"),
+                                            objeto.getString("nombreAsignatura")
+                                    );
+
+                                    listaPlanificacion.add(sesion);
+                                }
+
+                                adapter.notifyDataSetChanged();
+
+                            } catch (JSONException e) {
+                                Log.e("LISTAR_SESIONES", "Error al procesar los datos", e);
+                            }
+                        }
+
+                    } else {
+                        Toast.makeText(Planificacion.this, response.optString("message"), Toast.LENGTH_SHORT).show();
+                    }
+                },
+
+                error -> {
+                    Log.e("LISTAR_SESIONES", "Error de conexión", error);
+
+                    Toast.makeText(Planificacion.this, "Error al consultar las sesiones", Toast.LENGTH_SHORT).show();
+                }
+        );
+
+        VolleySingleton.getInstance(this).agregar(request);
+    }
+
+    //eliminar
+    private void eliminarSesion(SesionPlanificada sesion) {
+
+        String url = ApiConfig.BASE_URL
+                + "sesion_planificada&accion=eliminar"
+                + "&id_sesion=" + sesion.getIdSesion()
+                + "&id_usuario=" + idUsuario;
+
+        StringRequest request = new StringRequest(
+                Request.Method.DELETE,
+                url,
+
+                response -> {
+                    try {
+                        JSONObject json = new JSONObject(response);
+
+                        String mensaje = json.optString("message");
+
+                        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
+
+                        if (json.optBoolean("success")) {
+                            listaPlanificacion.remove(sesion);
+                            adapter.notifyDataSetChanged();
+                        }
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Toast.makeText(this, "Error al procesar la respuesta", Toast.LENGTH_SHORT).show();
+                    }
+                },
+
+                error -> {
+                    Toast.makeText(this, "Error al eliminar la sesión", Toast.LENGTH_SHORT).show();
+
+                    error.printStackTrace();
+                }
+        );
+
+        VolleySingleton.getInstance(this).agregar(request);
+    }
+
+    //menu
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.menu_planificacion, menu);

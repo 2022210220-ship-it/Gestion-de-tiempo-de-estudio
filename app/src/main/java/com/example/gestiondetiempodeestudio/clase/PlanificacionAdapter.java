@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -22,19 +23,41 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
         this.listaPlanificacion = listaPlanificacion;
     }
 
+    private OnEliminarClickListener listener;
+
+    public interface OnEliminarClickListener {
+        void onEliminarClick(SesionPlanificada sesion);
+    }
+
+
+    public PlanificacionAdapter(ArrayList<SesionPlanificada> listaPlanificacion, OnEliminarClickListener listener) {
+        this.listaPlanificacion = listaPlanificacion;
+        this.listener = listener;
+    }
+
     @NonNull
     @Override
-    public PlanificacionAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_planificacion, parent, false);
-        return new ViewHolder(vista);
 
+        return new ViewHolder(vista);
     }
 
     @Override
     public void onBindViewHolder(@NonNull PlanificacionAdapter.ViewHolder holder, int position) {
         SesionPlanificada planificacion = listaPlanificacion.get(position);
-        holder.txtNombreAsignatura.setText(planificacion.getNombreTarea());
+        holder.txtNombreAsignatura.setText("Asignatura: " + planificacion.getNombreAsignatura());
+        holder.txtNombreTarea.setText("Tarea: " + planificacion.getNombreTarea());
+        holder.txtFecha.setText("Fecha: " + planificacion.getFechaProgramada());
+        holder.btnEliminarPlanificacion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listener != null) {
+                    listener.onEliminarClick(planificacion);
+                }
+            }
+        });
 
     }
 
@@ -44,12 +67,15 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        TextView txtNombreAsignatura,txtFecha,txtDuracion;
+        TextView txtNombreAsignatura, txtNombreTarea, txtFecha;
+            Button btnEditarPlanificacion,btnEliminarPlanificacion;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            txtNombreAsignatura=itemView.findViewById(R.id.txtNombreAsignatura);
-           txtFecha=itemView.findViewById(R.id.txtFecha);
-            txtDuracion=itemView.findViewById(R.id.txtDuracion);
+            txtNombreAsignatura = itemView.findViewById(R.id.txtNombreAsignatura);
+            txtNombreTarea = itemView.findViewById(R.id.txtNombreTarea);
+            txtFecha = itemView.findViewById(R.id.txtFecha);
+            btnEditarPlanificacion=itemView.findViewById(R.id.btnEditarPlanificacion);
+            btnEliminarPlanificacion=itemView.findViewById(R.id.btnEliminarPlanificacion);
         }
     }
 }

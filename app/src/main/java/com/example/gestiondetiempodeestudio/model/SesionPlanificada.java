@@ -3,12 +3,14 @@ package com.example.gestiondetiempodeestudio.model;
 public class SesionPlanificada {
     private int idSesion;
     private int idAsignatura;
+    private String nombreAsignatura;
     private String nombreTarea;
     private String fechaProgramada;
 
-    public SesionPlanificada(int idSesion, int idAsignatura, String nombreTarea, String fechaProgramada) {
+    public SesionPlanificada(int idSesion, int idAsignatura, String nombreAsignatura, String nombreTarea, String fechaProgramada) {
         this.idSesion = idSesion;
         this.idAsignatura = idAsignatura;
+        this.nombreAsignatura = nombreAsignatura;
         this.nombreTarea = nombreTarea;
         this.fechaProgramada = fechaProgramada;
     }
@@ -27,6 +29,14 @@ public class SesionPlanificada {
 
     public void setIdAsignatura(int idAsignatura) {
         this.idAsignatura = idAsignatura;
+    }
+
+    public String getNombreAsignatura() {
+        return nombreAsignatura;
+    }
+
+    public void setNombreAsignatura(String nombreAsignatura) {
+        this.nombreAsignatura = nombreAsignatura;
     }
 
     public String getNombreTarea() {

@@ -2,65 +2,57 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:padding="12dp"
+    android:orientation="vertical"
+    android:padding="16dp"
     android:layout_marginBottom="12dp"
     android:background="@color/gris_muy_claro">
-
-    <!-- Información de la asignatura -->
-    <LinearLayout
-        android:layout_width="0dp"
+    <TextView
+        android:id="@+id/txtNombreAsignatura"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:text="Asignatura: Programación móvil"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul_oscuro" />
 
-        <TextView
-            android:id="@+id/txtNombreAsignatura"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Programación"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/azul_oscuro" />
-
-        <TextView
-            android:id="@+id/txtFecha"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Fecha: 12/11/2026"
-            android:textSize="14sp"
-            android:textColor="@color/azul_oscuro" />
-
-        <TextView
-            android:id="@+id/txtDuracion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Duración: 2 horas"
-            android:textSize="14sp"
-            android:textColor="@color/azul_oscuro" />
-
-    </LinearLayout>
-
-    <!-- Botones a la derecha -->
-    <LinearLayout
-        android:layout_width="wrap_content"
+    <TextView
+        android:id="@+id/txtNombreTarea"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center">
+        android:layout_marginTop="8dp"
+        android:text="Tarea: Desarrollar interfaz"
+        android:textSize="15sp"
+        android:textColor="@color/azul_oscuro" />
+
+    <TextView
+        android:id="@+id/txtFecha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Fecha: 2026-11-28"
+        android:textSize="15sp"
+        android:textColor="@color/azul_oscuro" />
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="12dp">
 
         <Button
-            android:id="@+id/btnEditarObjetivos"
+            android:id="@+id/btnEditarPlanificacion"
             android:layout_width="wrap_content"
             android:layout_height="42dp"
             android:backgroundTint="@color/azul_oscuro"
             android:text="Editar" />
 
         <Button
-            android:id="@+id/btnEliminarObjetivos"
+            android:id="@+id/btnEliminarPlanificacion"
             android:layout_width="wrap_content"
             android:layout_height="42dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginStart="8dp"
             android:backgroundTint="@color/Rojo"
             android:text="Eliminar" />
 
