@@ -85,7 +85,6 @@ public class Objective extends AppCompatActivity {
                 objetivo -> editarObjetivos(objetivo)
         );
         rvObjetivos.setAdapter(adapter);
-
         rvObjetivos.setAdapter(adapter);
 
 
