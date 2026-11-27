@@ -72,22 +72,29 @@ Button btnNueva_planificacion;
             }
         });
 
+
         Toolbar toolbar = findViewById(R.id.menu_planificacion);
         toolbar.setTitle("PLANIFICACION");
         setSupportActionBar(toolbar);
 
         rvPlanificacion = findViewById(R.id.rvPlanificacion);
-
         listaPlanificacion = new ArrayList<>();
 
         rvPlanificacion.setLayoutManager(new LinearLayoutManager(this));
 
-        adapter = new PlanificacionAdapter(listaPlanificacion, new PlanificacionAdapter.OnEliminarClickListener() {
-            @Override
-            public void onEliminarClick(SesionPlanificada sesion) {
-                eliminarSesion(sesion);
-            }
-        });
+        adapter = new PlanificacionAdapter(
+                listaPlanificacion,
+
+                // ELIMINAR
+                sesion -> {
+                    eliminarSesion(sesion);
+                },
+
+                // EDITAR
+                sesion -> {
+                    editarSesion(sesion);
+                }
+        );
 
         rvPlanificacion.setAdapter(adapter);
 
@@ -130,12 +137,13 @@ Button btnNueva_planificacion;
 
                                     JSONObject objeto = datos.getJSONObject(i);
 
+
                                     SesionPlanificada sesion = new SesionPlanificada(
                                             objeto.getInt("idSesion"),
                                             objeto.getInt("idAsignatura"),
+                                            objeto.getString("nombreAsignatura"),
                                             objeto.getString("nombreTarea"),
-                                            objeto.getString("fechaProgramada"),
-                                            objeto.getString("nombreAsignatura")
+                                            objeto.getString("fechaProgramada")
                                     );
 
                                     listaPlanificacion.add(sesion);
@@ -202,6 +210,17 @@ Button btnNueva_planificacion;
         );
 
         VolleySingleton.getInstance(this).agregar(request);
+    }
+
+    //enviar datos
+    private void editarSesion(SesionPlanificada sesion) {
+        Intent i = new Intent(Planificacion.this, Editar_planificacion.class);
+        i.putExtra("idUsuario", idUsuario);
+        i.putExtra("idSesion", sesion.getIdSesion());
+        i.putExtra("idAsignatura", sesion.getIdAsignatura());
+        i.putExtra("nombreTarea", sesion.getNombreTarea());
+        i.putExtra("fechaProgramada", sesion.getFechaProgramada());
+        startActivity(i);
     }
 
     //menu

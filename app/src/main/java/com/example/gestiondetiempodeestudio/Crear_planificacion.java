@@ -279,11 +279,11 @@ public class Crear_planificacion extends AppCompatActivity {
 
     private void registrarSesion() {
 
-        // 1. Obtener los datos del formulario
+
         String nombreTarea = txtNombreTarea.getText().toString().trim();
         String fechaProgramada = txtFechaSesion.getText().toString().trim();
 
-        // 2. Obtener la asignatura seleccionada
+
         if (listaAsignaturas.isEmpty() || spnAsignatura.getSelectedItemPosition() < 0) {
             Toast.makeText(this, "No hay asignaturas disponibles", Toast.LENGTH_SHORT).show();
             return;
@@ -293,7 +293,7 @@ public class Crear_planificacion extends AppCompatActivity {
 
         int idAsignatura = listaAsignaturas.get(posicion).getIdAsignatura();
 
-        // 3. Validar los datos mediante la clase de negocio
+
         String error = servicio.validarSesionPlanificada(
                 idUsuario,
                 idAsignatura,
@@ -306,7 +306,7 @@ public class Crear_planificacion extends AppCompatActivity {
             return;
         }
 
-        // 4. Preparar los datos para el backend
+
         JSONObject datos = new JSONObject();
 
         try {
@@ -320,7 +320,7 @@ public class Crear_planificacion extends AppCompatActivity {
             return;
         }
 
-        // 5. Dirección del endpoint
+
         String url = ApiConfig.BASE_URL
                 + "sesion_planificada&accion=registrar";
 

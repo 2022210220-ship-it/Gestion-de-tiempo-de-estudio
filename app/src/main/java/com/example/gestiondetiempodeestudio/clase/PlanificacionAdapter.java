@@ -29,10 +29,16 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
         void onEliminarClick(SesionPlanificada sesion);
     }
 
+    private OnEditarClickListener listenerEditar;
+    public interface OnEditarClickListener {
+        void onEditarClick(SesionPlanificada sesion);
+    }
 
-    public PlanificacionAdapter(ArrayList<SesionPlanificada> listaPlanificacion, OnEliminarClickListener listener) {
+
+    public PlanificacionAdapter(ArrayList<SesionPlanificada> listaPlanificacion, OnEliminarClickListener listener, OnEditarClickListener listenerEditar) {
         this.listaPlanificacion = listaPlanificacion;
         this.listener = listener;
+        this.listenerEditar = listenerEditar;
     }
 
     @NonNull
@@ -56,6 +62,16 @@ public class PlanificacionAdapter extends RecyclerView.Adapter<PlanificacionAdap
                 if (listener != null) {
                     listener.onEliminarClick(planificacion);
                 }
+            }
+        });
+
+        holder.btnEditarPlanificacion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (listenerEditar != null) {
+                    listenerEditar.onEditarClick(planificacion);
+                }
+
             }
         });
 
