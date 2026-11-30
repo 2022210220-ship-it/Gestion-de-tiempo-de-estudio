@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -12,12 +13,13 @@
         android:id="@+id/textView12"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="52dp"
+        android:layout_marginTop="12dp"
         android:text="Mi Pomodoro"
         android:textColor="@color/azul_oscuro"
-        android:textSize="30dp"
+        android:textSize="30sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.574"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -25,149 +27,208 @@
         android:id="@+id/textView13"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="8dp"
         android:text="Organiza tu tiempo de estudio"
         android:textColor="@color/azul_oscuro"
-        android:textSize="20dp"
+        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView12" />
+        app:layout_constraintTop_toBottomOf="@id/textView12" />
 
     <TextView
-
         android:id="@+id/textView14"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="44dp"
-        android:text="Planificación seleccionada"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:text="Sesión de estudio seleccionada"
         android:textColor="@color/azul_oscuro"
-        android:textSize="15dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.072"
+        android:textSize="15sp"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView13" />
+        app:layout_constraintTop_toBottomOf="@id/textView13" />
 
     <Spinner
         android:id="@+id/spnSeleccionar_planificacion"
-        android:layout_width="364dp"
+        android:layout_width="0dp"
         android:layout_height="49dp"
-        android:layout_marginTop="16dp"
-        android:entries="@array/asignatura"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:spinnerMode="dropdown"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.34"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView14" />
+        app:layout_constraintTop_toBottomOf="@id/textView14" />
 
     <TextView
-
         android:id="@+id/textView15"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Detalle de la planificación"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:text="Detalle de la sesión"
         android:textColor="@color/azul_oscuro"
-        android:textSize="15dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.061"
+        android:textSize="15sp"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionar_planificacion" />
+        app:layout_constraintTop_toBottomOf="@id/spnSeleccionar_planificacion" />
 
     <TextView
         android:id="@+id/tvDetalles_planificacion"
-        android:layout_width="366dp"
-        android:layout_height="105dp"
-        android:layout_marginTop="16dp"
-        android:text="Sleccion de detalle de planificacion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:padding="12dp"
         android:textColor="@color/azul_oscuro"
-        android:textSize="15dp"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.377"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView15" />
+        app:layout_constraintTop_toBottomOf="@id/textView15" />
+
+    <!-- Selección de configuración Pomodoro -->
 
     <TextView
+        android:id="@+id/textViewConfiguracion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="12dp"
+        android:text="Configuración Pomodoro"
+        android:textColor="@color/azul_oscuro"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvDetalles_planificacion" />
 
+    <Spinner
+        android:id="@+id/spnConfiguracionPomodoro"
+        android:layout_width="0dp"
+        android:layout_height="49dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:spinnerMode="dropdown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textViewConfiguracion" />
+
+    <TextView
+        android:id="@+id/tvDetalleConfiguracion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="20dp"
+        android:padding="6dp"
+        android:textColor="@color/azul_oscuro"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/spnConfiguracionPomodoro" />
+
+    <TextView
         android:id="@+id/textView16"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Temporizador Pomodoro"
         android:textColor="@color/azul_oscuro"
-        android:textSize="15dp"
+        android:textSize="15sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.06"
+        app:layout_constraintHorizontal_bias="0.13"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvDetalles_planificacion" />
+        app:layout_constraintTop_toBottomOf="@id/tvDetalleConfiguracion" />
+
+
+    <TextView
+        android:id="@+id/tvFasePomodoro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="ESTUDIO"
+        android:textColor="@color/azul_medio"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView16" />
 
     <TextView
         android:id="@+id/tvNumero_temporizador"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="26"
+        android:layout_marginTop="16dp"
+        android:text="25:00"
         android:textColor="@color/azul_oscuro"
-        android:textSize="40dp"
+        android:textSize="48sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.489"
+        app:layout_constraintHorizontal_bias="0.454"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView16" />
+        app:layout_constraintTop_toBottomOf="@+id/tvFasePomodoro" />
 
     <Button
         android:id="@+id/btnIniciar_pomodoro"
-        android:layout_width="356dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="20dp"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="24dp"
         android:backgroundTint="@color/azul_medio"
         android:text="Iniciar"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.309"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvNumero_temporizador" />
+        app:layout_constraintTop_toBottomOf="@id/tvNumero_temporizador" />
 
     <Button
         android:id="@+id/btnPausar_pomodoro"
-        android:layout_width="155dp"
-        android:layout_height="52dp"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
         android:backgroundTint="@color/white"
         android:text="Pausar"
         android:textColor="@color/black"
-        app:layout_constraintEnd_toStartOf="@+id/btnReiniciar_pomodoro"
-        app:layout_constraintHorizontal_bias="0.298"
+        app:layout_constraintEnd_toStartOf="@id/btnReiniciar_pomodoro"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnIniciar_pomodoro"
+        app:layout_constraintTop_toBottomOf="@id/btnIniciar_pomodoro"
         app:strokeColor="@color/black"
         app:strokeWidth="1dp" />
 
     <Button
         android:id="@+id/btnReiniciar_pomodoro"
-        android:layout_width="155dp"
-        android:layout_height="52dp"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
-        android:layout_marginEnd="44dp"
+        android:layout_marginEnd="24dp"
         android:backgroundTint="@color/white"
-        android:text="Reiniciar"
+        android:text="Reanudar"
         android:textColor="@color/black"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnIniciar_pomodoro"
+        app:layout_constraintStart_toEndOf="@id/btnPausar_pomodoro"
+        app:layout_constraintTop_toBottomOf="@id/btnIniciar_pomodoro"
         app:strokeColor="@color/black"
         app:strokeWidth="1dp" />
 
     <Button
         android:id="@+id/btnFinalizae_pomodoro"
-        android:layout_width="356dp"
-        android:layout_height="52dp"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
         android:backgroundTint="@color/white"
         android:text="Finalizar sesión"
         android:textColor="@color/black"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.309"
+        app:layout_constraintTop_toBottomOf="@id/btnPausar_pomodoro"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnPausar_pomodoro"
-        app:layout_constraintVertical_bias="0.058"
+        app:layout_constraintEnd_toEndOf="parent"
         app:strokeColor="@color/azul_oscuro"
         app:strokeWidth="2dp" />
 
@@ -179,13 +240,13 @@
         android:focusable="true"
         android:text="Volver"
         android:textColor="@color/azul_oscuro"
-        android:textSize="15dp"
+        android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/textView12"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.915"
+        app:layout_constraintHorizontal_bias="0.956"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
