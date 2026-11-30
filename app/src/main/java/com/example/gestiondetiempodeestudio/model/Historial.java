@@ -1,26 +1,52 @@
 package com.example.gestiondetiempodeestudio.model;
 
 public class Historial {
-    private String nombreAsignatura;
+    private int idInicioPomodoro;
+    private int idSesion;
+    private int idPomodoro;
     private String nombreTarea;
-    private String fechaSesion;
-    private int tiempoPrevisto;
-    private int tiempoEfectivo;
+    private String nombreAsignatura;
+    private String nombreConfiguracion;
+    private String fechaInicio;
+    private String fechaFin;
+    private int tiempoTotal;
+    private String estado;
 
-    public Historial(String nombreAsignatura, int tiempoPrevisto, String fechaSesion, String nombreTarea, int tiempoEfectivo) {
-        this.nombreAsignatura = nombreAsignatura;
-        this.tiempoPrevisto = tiempoPrevisto;
-        this.fechaSesion = fechaSesion;
+    public Historial(int idInicioPomodoro, int idSesion, int idPomodoro, String nombreTarea, String nombreAsignatura, String nombreConfiguracion, String fechaInicio, String fechaFin, int tiempoTotal, String estado) {
+        this.idInicioPomodoro = idInicioPomodoro;
+        this.idSesion = idSesion;
+        this.idPomodoro = idPomodoro;
         this.nombreTarea = nombreTarea;
-        this.tiempoEfectivo = tiempoEfectivo;
-    }
-
-    public String getNombreAsignatura() {
-        return nombreAsignatura;
-    }
-
-    public void setNombreAsignatura(String nombreAsignatura) {
         this.nombreAsignatura = nombreAsignatura;
+        this.nombreConfiguracion = nombreConfiguracion;
+        this.fechaInicio = fechaInicio;
+        this.fechaFin = fechaFin;
+        this.tiempoTotal = tiempoTotal;
+        this.estado = estado;
+    }
+
+    public int getIdInicioPomodoro() {
+        return idInicioPomodoro;
+    }
+
+    public void setIdInicioPomodoro(int idInicioPomodoro) {
+        this.idInicioPomodoro = idInicioPomodoro;
+    }
+
+    public int getIdSesion() {
+        return idSesion;
+    }
+
+    public void setIdSesion(int idSesion) {
+        this.idSesion = idSesion;
+    }
+
+    public int getIdPomodoro() {
+        return idPomodoro;
+    }
+
+    public void setIdPomodoro(int idPomodoro) {
+        this.idPomodoro = idPomodoro;
     }
 
     public String getNombreTarea() {
@@ -31,27 +57,51 @@ public class Historial {
         this.nombreTarea = nombreTarea;
     }
 
-    public int getTiempoPrevisto() {
-        return tiempoPrevisto;
+    public String getNombreAsignatura() {
+        return nombreAsignatura;
     }
 
-    public void setTiempoPrevisto(int tiempoPrevisto) {
-        this.tiempoPrevisto = tiempoPrevisto;
+    public void setNombreAsignatura(String nombreAsignatura) {
+        this.nombreAsignatura = nombreAsignatura;
     }
 
-    public String getFechaSesion() {
-        return fechaSesion;
+    public String getNombreConfiguracion() {
+        return nombreConfiguracion;
     }
 
-    public void setFechaSesion(String fechaSesion) {
-        this.fechaSesion = fechaSesion;
+    public void setNombreConfiguracion(String nombreConfiguracion) {
+        this.nombreConfiguracion = nombreConfiguracion;
     }
 
-    public int getTiempoEfectivo() {
-        return tiempoEfectivo;
+    public String getFechaFin() {
+        return fechaFin;
     }
 
-    public void setTiempoEfectivo(int tiempoEfectivo) {
-        this.tiempoEfectivo = tiempoEfectivo;
+    public void setFechaFin(String fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+
+    public String getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(String fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+
+    public int getTiempoTotal() {
+        return tiempoTotal;
+    }
+
+    public void setTiempoTotal(int tiempoTotal) {
+        this.tiempoTotal = tiempoTotal;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 }

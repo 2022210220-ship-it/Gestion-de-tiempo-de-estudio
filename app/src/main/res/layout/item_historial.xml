@@ -17,6 +17,7 @@
         android:textStyle="bold"
         android:textColor="@color/azul_oscuro"/>
 
+
     <TextView
         android:id="@+id/txtNombreTareaH"
         android:layout_width="match_parent"
@@ -26,31 +27,64 @@
         android:textSize="15sp"
         android:textColor="@color/azul_medio"/>
 
+
     <TextView
         android:id="@+id/txtFechaSesionH"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Fecha: 12/11/2026"
+        android:text="Inicio: 29/11/2026 10:00"
+        android:textSize="14sp"
+        android:textColor="@color/azul_oscuro"/>
+
+
+    <TextView
+        android:id="@+id/txtFechaFinH"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Finalización: 29/11/2026 10:25"
+        android:textSize="14sp"
+        android:textColor="@color/azul_oscuro"/>
+
+
+    <TextView
+        android:id="@+id/txtConfiguracionPomodoroH"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Configuración: Pomodoro Clásico"
         android:textSize="14sp"
         android:textColor="@color/azul_oscuro"/>
 
     <TextView
-        android:id="@+id/txtTiempoPrevistoH"
+        android:id="@+id/txtTiempoTotalH"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:text="Tiempo previsto: 120 minutos"
+        android:text="Tiempo transcurrido: 25 minutos"
         android:textSize="14sp"
         android:textColor="@color/azul_oscuro"/>
 
     <TextView
-        android:id="@+id/txtTiempoEfectivoH"
+        android:id="@+id/txtEstadoH"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:text="Tiempo estudiado: 100 minutos"
-        android:textSize="14sp"
-        android:textColor="@color/azul_oscuro"/>
+        android:layout_marginTop="8dp"
+        android:text="FINALIZADO"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul_medio"/>
+
+
+    <Button
+        android:id="@+id/btnEliminarHistorial"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Eliminar"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:backgroundTint="#C0392B"/>
 
 </LinearLayout>
