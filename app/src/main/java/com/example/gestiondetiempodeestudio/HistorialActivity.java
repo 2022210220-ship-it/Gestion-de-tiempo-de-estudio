@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -16,8 +17,16 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.gestiondetiempodeestudio.clase.HistorialAdapter;
 import com.example.gestiondetiempodeestudio.model.Historial;
+import com.example.gestiondetiempodeestudio.network.ApiConfig;
+import com.example.gestiondetiempodeestudio.network.VolleySingleton;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -45,29 +54,12 @@ public class HistorialActivity extends AppCompatActivity {
 
         rvHistorial = findViewById(R.id.rvHistorial);
         listaHistorial = new ArrayList<>();
-
-        listaHistorial.add(new Historial(
-                "Programación", 120  , "12/11/2026", "Estudiar estructuras de datos", 100));
-
-        listaHistorial.add(new Historial(
-                "Base de datos", 60, "13/11/2026", "Repasar normalización", 60));
-
-        listaHistorial.add(new Historial(
-                "Proyecto de tesis", 180, "14/11/2026", "Avanzar el desarrollo del sistema", 150));
-
-        listaHistorial.add(new Historial(
-                "Matemáticas",90,"15/11/2026", "Resolver ejercicios de álgebra", 75));
-
-        listaHistorial.add(new Historial(
-                "Inglés",45, "16/11/2026", "Practicar gramática y lectura", 40));
-
-
         rvHistorial.setLayoutManager(new LinearLayoutManager(this));
-
-        adapter = new HistorialAdapter(listaHistorial);
+        adapter = new HistorialAdapter(listaHistorial, historial -> {
+            confirmarEliminacion(historial);});
         rvHistorial.setAdapter(adapter);
+        listarHistorial();
     }
-
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -93,4 +85,140 @@ public class HistorialActivity extends AppCompatActivity {
 
         return super.onOptionsItemSelected(item);
     }
+
+
+    // lista historia
+    private void listarHistorial() {
+
+        String url = ApiConfig.BASE_URL
+                + "inicio_pomodoro&accion=listar_historial&id_usuario="
+                + idUsuario;
+
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null,
+
+                response -> {
+
+                    try {
+
+                        if (response.getBoolean("success")) {
+
+                            JSONArray datos = response.getJSONArray("data");
+
+                            listaHistorial.clear();
+
+                            for (int i = 0; i < datos.length(); i++) {
+
+                                JSONObject objeto = datos.getJSONObject(i);
+
+                                Historial historial = new Historial(
+                                        objeto.getInt("idInicioPomodoro"),
+                                        objeto.getInt("idSesion"),
+                                        objeto.getInt("idPomodoro"),
+                                        objeto.getString("nombreTarea"),
+                                        objeto.getString("nombreAsignatura"),
+                                        objeto.getString("nombreConfiguracion"),
+                                        objeto.getString("fechaInicio"),
+                                        objeto.getString("fechaFin"),
+                                        objeto.getInt("tiempoTotal"),
+                                        objeto.getString("estado")
+                                );
+
+                                listaHistorial.add(historial);
+                            }
+
+                            adapter.notifyDataSetChanged();
+
+                        }
+
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+
+                },
+
+                error -> {
+                    Log.e("ERROR_HISTORIAL", "Error: " + error.toString());
+                }
+        );
+
+        VolleySingleton.getInstance(this).agregar(request);
+    }
+
+    //eliminar
+    private void confirmarEliminacion(Historial historial) {
+        eliminarHistorial(historial);
+    }
+
+    private void eliminarHistorial(Historial historial) {
+
+        String url = ApiConfig.BASE_URL
+                + "inicio_pomodoro&accion=eliminar_historial"
+                + "&id_inicio_pomodoro=" + historial.getIdInicioPomodoro()
+                + "&id_usuario=" + idUsuario;
+
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.DELETE,
+                url,
+                null,
+
+                response -> {
+
+                    try {
+
+                        if (response.getBoolean("success")) {
+
+                            listaHistorial.remove(historial);
+                            adapter.notifyDataSetChanged();
+
+                            Toast.makeText(
+                                    this,
+                                    "Historial eliminado correctamente",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+
+                        } else {
+
+                            Toast.makeText(
+                                    this,
+                                    response.getString("message"),
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                        }
+
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+
+                },
+
+                error -> {
+
+                    Log.e("ERROR_ELIMINAR", error.toString());
+
+                    if (error.networkResponse != null) {
+                        Log.e("CODIGO_HTTP",
+                                String.valueOf(error.networkResponse.statusCode));
+
+                        String respuesta = new String(
+                                error.networkResponse.data,
+                                java.nio.charset.StandardCharsets.UTF_8
+                        );
+
+                        Log.e("RESPUESTA_PHP", respuesta);
+                    }
+
+                    Toast.makeText(
+                            this,
+                            "No se pudo eliminar el historial",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
+        );
+
+        VolleySingleton.getInstance(this).agregar(request);
+    }
+
 }
