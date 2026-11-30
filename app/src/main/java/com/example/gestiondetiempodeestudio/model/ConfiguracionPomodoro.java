@@ -3,16 +3,23 @@ package com.example.gestiondetiempodeestudio.model;
 public class ConfiguracionPomodoro {
     private int idConfiguracion;
     private int idUsuario;
+    private String nombreConfiguracion;
     private int tiempoEstudio;
     private int descansoCorto;
     private int descansoLargo;
+    private int intervaloDescansoLargo;
 
-    public ConfiguracionPomodoro(int idConfiguracion, int descansoLargo, int descansoCorto, int idUsuario, int tiempoEstudio) {
+
+
+
+    public ConfiguracionPomodoro(int idConfiguracion, int idUsuario, String nombreConfiguracion, int tiempoEstudio, int descansoCorto, int descansoLargo, int intervaloDescansoLargo) {
         this.idConfiguracion = idConfiguracion;
-        this.descansoLargo = descansoLargo;
-        this.descansoCorto = descansoCorto;
         this.idUsuario = idUsuario;
+        this.nombreConfiguracion = nombreConfiguracion;
         this.tiempoEstudio = tiempoEstudio;
+        this.descansoCorto = descansoCorto;
+        this.descansoLargo = descansoLargo;
+        this.intervaloDescansoLargo = intervaloDescansoLargo;
     }
 
     public int getIdConfiguracion() {
@@ -29,6 +36,14 @@ public class ConfiguracionPomodoro {
 
     public void setIdUsuario(int idUsuario) {
         this.idUsuario = idUsuario;
+    }
+
+    public String getNombreConfiguracion() {
+        return nombreConfiguracion;
+    }
+
+    public void setNombreConfiguracion(String nombreConfiguracion) {
+        this.nombreConfiguracion = nombreConfiguracion;
     }
 
     public int getTiempoEstudio() {
@@ -53,5 +68,13 @@ public class ConfiguracionPomodoro {
 
     public void setDescansoLargo(int descansoLargo) {
         this.descansoLargo = descansoLargo;
+    }
+
+    public int getIntervaloDescansoLargo() {
+        return intervaloDescansoLargo;
+    }
+
+    public void setIntervaloDescansoLargo(int intervaloDescansoLargo) {
+        this.intervaloDescansoLargo = intervaloDescansoLargo;
     }
 }
