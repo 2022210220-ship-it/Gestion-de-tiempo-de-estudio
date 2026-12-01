@@ -80,7 +80,7 @@ public class Pantalla_Principal extends AppCompatActivity {
         btnPonodoro.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i4=new Intent(Pantalla_Principal.this, Configuracion_Pomodoro.class);
+                Intent i4=new Intent(Pantalla_Principal.this, Pomodoro.class);
                 i4.putExtra("idUsuario", idUsuario);
                 startActivity(i4);
             }
