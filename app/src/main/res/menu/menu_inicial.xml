@@ -14,11 +14,4 @@
         app:showAsAction="never"
         />
 
-    <item
-        android:id="@+id/menuInicial_reportes"
-        android:title="Reportes"
-        app:showAsAction="never"
-        />
-
-
 </menu>
