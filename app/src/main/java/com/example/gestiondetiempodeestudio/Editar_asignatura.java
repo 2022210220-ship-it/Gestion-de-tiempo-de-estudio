@@ -142,11 +142,6 @@ public class Editar_asignatura extends AppCompatActivity {
 
 
         JSONObject datos = new JSONObject();
-        Log.d("DATOS_ACTUALIZAR", datos.toString());
-
-        Log.d("ID_ASIGNATURA", String.valueOf(idAsignatura));
-        Log.d("ID_USUARIO", String.valueOf(idUsuario));
-        Log.d("NOMBRE", nombre);
 
         try {
             datos.put("id_asignatura_proyecto", idAsignatura);
